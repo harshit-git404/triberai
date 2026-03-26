@@ -1,0 +1,18 @@
+# Config / tooling (not needed at build or runtime)
+.env
+.env.*
+.gitignore
+.eslintrc*
+.prettierrc*
+ecosystem.config.js
+
+# Runtime artefacts
+node_modules/
+dist/
+logs/
+uploads/
+
+# Docs / CI
+README.md
+*.md
+.github/
