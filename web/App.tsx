@@ -15,6 +15,7 @@ import { apiClient } from './services/apiClient';
 import { LoginScreen } from './components/auth/LoginScreen';
 import { RegisterScreen } from './components/auth/RegisterScreen';
 import { NotificationsPanel } from './components/NotificationsPanel';
+import { ProfileCompletionScreen } from './components/ProfileCompletionScreen';
 
 // ─── Stable module-level utility ───────────────────────────────────────────
 const formatChatTime = (timestamp: string) => {
@@ -216,9 +217,11 @@ const App: React.FC = () => {
   // ── Auth ────────────────────────────────────────────────────────────────────
   const [authUser, setAuthUser] = useState<AuthUser | null>(() => webAuthService.getUser());
   const [authScreen, setAuthScreen] = useState<'login' | 'register'>('login');
+  const [isCompletingProfile, setIsCompletingProfile] = useState(false);
 
   const handleLogin = useCallback((user: AuthUser) => {
     setAuthUser(user);
+    setIsCompletingProfile(true);
     chatService.connect(user.id);
   }, []);
 
@@ -226,6 +229,15 @@ const App: React.FC = () => {
     chatService.disconnect();
     webAuthService.logout();
     setAuthUser(null);
+  }, []);
+
+  const handleProfileCompletion = useCallback((updatedUser: AuthUser) => {
+    setAuthUser(updatedUser);
+    setIsCompletingProfile(false);
+  }, []);
+
+  const handleSkipProfileCompletion = useCallback(() => {
+    setIsCompletingProfile(false);
   }, []);
 
   // Listen for forced logout (e.g. 401 after refresh failure)
@@ -502,6 +514,18 @@ const App: React.FC = () => {
       ? <LoginScreen onLogin={handleLogin} onNavigateRegister={() => setAuthScreen('register')} />
       : <RegisterScreen onRegister={handleLogin} onNavigateLogin={() => setAuthScreen('login')} />;
   }
+
+  // ── Profile Completion Gate ───────────────────────────────────────────────
+  if (isCompletingProfile) {
+    return (
+      <ProfileCompletionScreen
+        user={authUser}
+        onComplete={handleProfileCompletion}
+        onSkip={handleSkipProfileCompletion}
+      />
+    );
+  }
+
   const currentUser: User = authUserToUser(authUser);
 
   const handleViewProfile = (user: User) => {
