@@ -6,13 +6,11 @@ import { apiClient } from '../services/apiClient';
 interface ProfileCompletionScreenProps {
   user: AuthUser;
   onComplete: (updatedUser: AuthUser) => void;
-  onSkip: () => void;
 }
 
 export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = ({
   user,
   onComplete,
-  onSkip,
 }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isEditing, setIsEditing] = useState(true);
@@ -230,17 +228,11 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
         </div>
 
         {/* Footer Buttons */}
-        <div className="sticky bottom-0 bg-white border-t px-6 py-4 flex space-x-3">
-          <button
-            onClick={onSkip}
-            className="flex-1 border border-gray-300 text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-colors"
-          >
-            Skip for Now
-          </button>
+        <div className="sticky bottom-0 bg-white border-t px-6 py-4">
           <button
             onClick={handleComplete}
             disabled={isSaving}
-            className="flex-1 bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSaving ? 'Saving...' : 'Complete Profile'}
           </button>
