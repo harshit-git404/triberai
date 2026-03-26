@@ -236,10 +236,6 @@ const App: React.FC = () => {
     setIsCompletingProfile(false);
   }, []);
 
-  const handleSkipProfileCompletion = useCallback(() => {
-    setIsCompletingProfile(false);
-  }, []);
-
   // Listen for forced logout (e.g. 401 after refresh failure)
   useEffect(() => {
     const onForceLogout = () => { chatService.disconnect(); setAuthUser(null); };
@@ -521,7 +517,6 @@ const App: React.FC = () => {
       <ProfileCompletionScreen
         user={authUser}
         onComplete={handleProfileCompletion}
-        onSkip={handleSkipProfileCompletion}
       />
     );
   }
