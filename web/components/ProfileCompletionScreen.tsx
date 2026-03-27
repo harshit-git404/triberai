@@ -8,20 +8,44 @@ interface ProfileCompletionScreenProps {
   onComplete: (updatedUser: AuthUser) => void;
 }
 
-// Interest categories with sub-options
-const INTEREST_CATEGORIES = {
-  Sports: ['Football', 'Basketball', 'Tennis', 'Cricket', 'Volleyball', 'Running', 'Cycling', 'Swimming', 'Badminton', 'Table Tennis'],
-  Creativity: {
-    Art: ['Painting', 'Sculpture', 'Photography', 'Digital Art', 'Graphic Design'],
-    Music: ['Playing Instruments', 'Singing', 'Music Production', 'DJing', 'Composing'],
-    Writing: ['Blogging', 'Poetry', 'Novel Writing', 'Journalism', 'Screenwriting'],
+// Interest categories with sub-options and emojis
+const INTEREST_CATEGORIES: Record<string, any> = {
+  Sports: {
+    emoji: '⚽',
+    items: ['🏈 Football', '🏀 Basketball', '🎾 Tennis', '🏏 Cricket', '🏐 Volleyball', '🏃 Running', '🚴 Cycling', '🏊 Swimming', '🏸 Badminton', '🏓 Table Tennis'],
   },
-  Entertainment: ['Movies', 'TV Shows', 'Gaming', 'Anime', 'Comics', 'Books', 'Podcasts'],
-  Technology: ['AI/ML', 'Web Development', 'App Development', 'Cybersecurity', 'Cloud Computing', 'Data Science'],
-  Travel: ['Adventure', 'Beach', 'Mountains', 'Cultural Sites', 'Road Trips', 'International Travel'],
-  Food: ['Cooking', 'Baking', 'Food Photography', 'Culinary Exploration', 'Fine Dining'],
-  Fitness: ['Gym', 'Yoga', 'Pilates', 'CrossFit', 'Meditation', 'Wellness'],
-  Social: ['Volunteering', 'Activism', 'Community Service', 'Networking', 'Making Friends'],
+  Creativity: {
+    emoji: '🎨',
+    items: {
+      Art: ['🎨 Painting', '🗿 Sculpture', '📸 Photography', '🖼️ Digital Art', '🎭 Graphic Design'],
+      Music: ['🎸 Playing Instruments', '🎤 Singing', '🎵 Music Production', '🎧 DJing', '🎼 Composing'],
+      Writing: ['✍️ Blogging', '📝 Poetry', '📖 Novel Writing', '📰 Journalism', '🎬 Screenwriting'],
+    },
+  },
+  Entertainment: {
+    emoji: '🎬',
+    items: ['🎬 Movies', '📺 TV Shows', '🎮 Gaming', 'anime Anime', '📚 Comics', '📖 Books', '🎙️ Podcasts'],
+  },
+  Technology: {
+    emoji: '💻',
+    items: ['🤖 AI/ML', '🌐 Web Development', '📱 App Development', '🔒 Cybersecurity', '☁️ Cloud Computing', '📊 Data Science'],
+  },
+  Travel: {
+    emoji: '✈️',
+    items: ['🧗 Adventure', '🏖️ Beach', '⛰️ Mountains', '🏛️ Cultural Sites', '🛣️ Road Trips', '🌍 International Travel'],
+  },
+  Food: {
+    emoji: '🍳',
+    items: ['👨‍🍳 Cooking', '🎂 Baking', '📸 Food Photography', '🍽️ Culinary Exploration', '🍽️ Fine Dining'],
+  },
+  Fitness: {
+    emoji: '💪',
+    items: ['🏋️ Gym', '🧘 Yoga', '🤸 Pilates', '💪 CrossFit', '🧘‍♀️ Meditation', '🌟 Wellness'],
+  },
+  Social: {
+    emoji: '🤝',
+    items: ['🙌 Volunteering', '✊ Activism', '🤝 Community Service', '👥 Networking', '👫 Making Friends'],
+  },
 };
 
 export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = ({
@@ -282,39 +306,45 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
 
                 {/* Interest Categories */}
                 <div className="space-y-3">
-                  {Object.entries(INTEREST_CATEGORIES).map(([category, items]) => (
+                  {Object.entries(INTEREST_CATEGORIES).map(([category, categoryData]) => (
                     <div key={category}>
                       <button
                         onClick={() => setExpandedCategory(expandedCategory === category ? null : category)}
                         className="w-full flex items-center justify-between p-3 bg-gray-100 hover:bg-gray-200 rounded-lg transition"
                       >
-                        <span className="font-semibold text-gray-900">{category}</span>
+                        <span className="font-semibold text-gray-900 flex items-center gap-2">
+                          <span className="text-2xl">{categoryData.emoji}</span>
+                          {category}
+                        </span>
                         <span className="text-gray-600">{expandedCategory === category ? '−' : '+'}</span>
                       </button>
 
                       {expandedCategory === category && (
                         <div className="bg-gray-50 border border-gray-200 rounded-b-lg p-4">
-                          {typeof items === 'object' && !Array.isArray(items) ? (
+                          {typeof categoryData.items === 'object' && !Array.isArray(categoryData.items) ? (
                             // Sub-categories (like Creativity)
                             <div className="space-y-3">
-                              {Object.entries(items).map(([subCategory, subItems]) => (
+                              {Object.entries(categoryData.items).map(([subCategory, subItems]) => (
                                 <div key={subCategory}>
                                   <p className="text-xs font-bold text-gray-700 mb-2">{subCategory}</p>
                                   <div className="grid grid-cols-2 gap-2">
-                                    {(subItems as string[]).map(item => (
-                                      <label
-                                        key={item}
-                                        className="flex items-center space-x-2 cursor-pointer"
-                                      >
-                                        <input
-                                          type="checkbox"
-                                          checked={selectedInterests.includes(item)}
-                                          onChange={() => toggleInterest(item)}
-                                          className="rounded w-4 h-4 cursor-pointer"
-                                        />
-                                        <span className="text-sm text-gray-900">{item}</span>
-                                      </label>
-                                    ))}
+                                    {(subItems as string[]).map(item => {
+                                      const itemName = item.split(' ').slice(1).join(' ');
+                                      return (
+                                        <label
+                                          key={item}
+                                          className="flex items-center space-x-2 cursor-pointer"
+                                        >
+                                          <input
+                                            type="checkbox"
+                                            checked={selectedInterests.includes(itemName)}
+                                            onChange={() => toggleInterest(itemName)}
+                                            className="rounded w-4 h-4 cursor-pointer"
+                                          />
+                                          <span className="text-sm text-gray-900">{item}</span>
+                                        </label>
+                                      );
+                                    })}
                                   </div>
                                 </div>
                               ))}
@@ -322,20 +352,23 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
                           ) : (
                             // Direct items (like Sports)
                             <div className="grid grid-cols-2 gap-2">
-                              {(items as string[]).map(item => (
-                                <label
-                                  key={item}
-                                  className="flex items-center space-x-2 cursor-pointer"
-                                >
-                                  <input
-                                    type="checkbox"
-                                    checked={selectedInterests.includes(item)}
-                                    onChange={() => toggleInterest(item)}
-                                    className="rounded w-4 h-4 cursor-pointer"
-                                  />
-                                  <span className="text-sm text-gray-900">{item}</span>
-                                </label>
-                              ))}
+                              {(categoryData.items as string[]).map(item => {
+                                const itemName = item.split(' ').slice(1).join(' ');
+                                return (
+                                  <label
+                                    key={item}
+                                    className="flex items-center space-x-2 cursor-pointer"
+                                  >
+                                    <input
+                                      type="checkbox"
+                                      checked={selectedInterests.includes(itemName)}
+                                      onChange={() => toggleInterest(itemName)}
+                                      className="rounded w-4 h-4 cursor-pointer"
+                                    />
+                                    <span className="text-sm text-gray-900">{item}</span>
+                                  </label>
+                                );
+                              })}
                             </div>
                           )}
                         </div>
