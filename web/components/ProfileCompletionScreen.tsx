@@ -8,6 +8,22 @@ interface ProfileCompletionScreenProps {
   onComplete: (updatedUser: AuthUser) => void;
 }
 
+// Interest categories with sub-options
+const INTEREST_CATEGORIES = {
+  Sports: ['Football', 'Basketball', 'Tennis', 'Cricket', 'Volleyball', 'Running', 'Cycling', 'Swimming', 'Badminton', 'Table Tennis'],
+  Creativity: {
+    Art: ['Painting', 'Sculpture', 'Photography', 'Digital Art', 'Graphic Design'],
+    Music: ['Playing Instruments', 'Singing', 'Music Production', 'DJing', 'Composing'],
+    Writing: ['Blogging', 'Poetry', 'Novel Writing', 'Journalism', 'Screenwriting'],
+  },
+  Entertainment: ['Movies', 'TV Shows', 'Gaming', 'Anime', 'Comics', 'Books', 'Podcasts'],
+  Technology: ['AI/ML', 'Web Development', 'App Development', 'Cybersecurity', 'Cloud Computing', 'Data Science'],
+  Travel: ['Adventure', 'Beach', 'Mountains', 'Cultural Sites', 'Road Trips', 'International Travel'],
+  Food: ['Cooking', 'Baking', 'Food Photography', 'Culinary Exploration', 'Fine Dining'],
+  Fitness: ['Gym', 'Yoga', 'Pilates', 'CrossFit', 'Meditation', 'Wellness'],
+  Social: ['Volunteering', 'Activism', 'Community Service', 'Networking', 'Making Friends'],
+};
+
 export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = ({
   user,
   onComplete,
@@ -20,8 +36,11 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
   const [photos, setPhotos] = useState<string[]>(user.photos ?? []);
   const [editBio, setEditBio] = useState(user.bio ?? '');
   const [editProfession, setEditProfession] = useState(user.profession ?? '');
-  const [interests, setInterests] = useState<Record<string, number>>(user.interests ?? {});
-  const [newInterest, setNewInterest] = useState('');
+  const [dob, setDob] = useState(user.dob ?? '');
+  const [selectedInterests, setSelectedInterests] = useState<string[]>(
+    user.interests ? Object.keys(user.interests) : []
+  );
+  const [expandedCategory, setExpandedCategory] = useState<string | null>(null);
 
   // Photo handlers
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -49,17 +68,12 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
   };
 
   // Interest handlers
-  const addInterest = () => {
-    if (newInterest.trim()) {
-      setInterests({ ...interests, [newInterest.trim()]: 5 });
-      setNewInterest('');
-    }
-  };
-
-  const removeInterest = (key: string) => {
-    const newInterests = { ...interests };
-    delete newInterests[key];
-    setInterests(newInterests);
+  const toggleInterest = (interest: string) => {
+    setSelectedInterests(prev =>
+      prev.includes(interest)
+        ? prev.filter(i => i !== interest)
+        : [...prev, interest]
+    );
   };
 
   // Step handlers
@@ -90,13 +104,20 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
   const handleComplete = async () => {
     setIsSaving(true);
     try {
+      // Convert selected interests to record format
+      const interestsRecord: Record<string, number> = {};
+      selectedInterests.forEach(interest => {
+        interestsRecord[interest] = 5;
+      });
+
       const updatedUser: AuthUser = {
         ...user,
         bio: editBio,
         profession: editProfession,
+        dob,
         photos,
         avatar: photos.length > 0 ? photos[0] : user.avatar,
-        interests: interests as Record<string, number>,
+        interests: interestsRecord,
       };
       webAuthService.updateStoredUser(updatedUser);
       const freshUser = webAuthService.getUser();
@@ -184,11 +205,21 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
             </div>
           )}
 
-          {/* Step 2: Bio */}
+          {/* Step 2: Bio & DOB */}
           {currentStep === 2 && (
             <div className="space-y-6">
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-4">Tell Us About Yourself</h3>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-bold text-gray-700 mb-2">Date of Birth</label>
+                  <input
+                    type="date"
+                    value={dob}
+                    onChange={(e) => setDob(e.target.value)}
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
 
                 <div className="mb-6">
                   <label className="block text-sm font-bold text-gray-700 mb-2">Bio</label>
@@ -223,54 +254,94 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-4">What Are Your Interests?</h3>
                 <p className="text-sm text-gray-600 mb-4">
-                  Add interests to help connect with like-minded people.
+                  Select your interests to help connect with like-minded people.
                 </p>
 
-                <div className="space-y-2 mb-4">
-                  {Object.entries(interests).map(([interest, rating]) => (
-                    <div
-                      key={interest}
-                      className="flex items-center justify-between bg-gray-50 p-3 rounded-lg"
-                    >
-                      <span className="text-sm font-medium text-gray-900">{interest}</span>
-                      <div className="flex items-center space-x-2">
-                        <div className="flex text-yellow-400 text-sm">
-                          {'★'.repeat(rating as number)}
-                          {'☆'.repeat(5 - (rating as number))}
-                        </div>
-                        <button
-                          onClick={() => removeInterest(interest)}
-                          className="text-gray-400 hover:text-red-500 text-xs ml-2 font-medium"
+                {/* Selected Interests Display */}
+                {selectedInterests.length > 0 && (
+                  <div className="mb-6 p-4 bg-blue-50 rounded-lg">
+                    <p className="text-xs font-semibold text-gray-600 mb-2">Selected ({selectedInterests.length})</p>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedInterests.map(interest => (
+                        <div
+                          key={interest}
+                          className="bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-2"
                         >
-                          Remove
-                        </button>
-                      </div>
+                          {interest}
+                          <button
+                            onClick={() => toggleInterest(interest)}
+                            className="hover:text-blue-200"
+                          >
+                            ×
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Interest Categories */}
+                <div className="space-y-3">
+                  {Object.entries(INTEREST_CATEGORIES).map(([category, items]) => (
+                    <div key={category}>
+                      <button
+                        onClick={() => setExpandedCategory(expandedCategory === category ? null : category)}
+                        className="w-full flex items-center justify-between p-3 bg-gray-100 hover:bg-gray-200 rounded-lg transition"
+                      >
+                        <span className="font-semibold text-gray-900">{category}</span>
+                        <span className="text-gray-600">{expandedCategory === category ? '−' : '+'}</span>
+                      </button>
+
+                      {expandedCategory === category && (
+                        <div className="bg-gray-50 border border-gray-200 rounded-b-lg p-4">
+                          {typeof items === 'object' && !Array.isArray(items) ? (
+                            // Sub-categories (like Creativity)
+                            <div className="space-y-3">
+                              {Object.entries(items).map(([subCategory, subItems]) => (
+                                <div key={subCategory}>
+                                  <p className="text-xs font-bold text-gray-700 mb-2">{subCategory}</p>
+                                  <div className="grid grid-cols-2 gap-2">
+                                    {(subItems as string[]).map(item => (
+                                      <label
+                                        key={item}
+                                        className="flex items-center space-x-2 cursor-pointer"
+                                      >
+                                        <input
+                                          type="checkbox"
+                                          checked={selectedInterests.includes(item)}
+                                          onChange={() => toggleInterest(item)}
+                                          className="rounded w-4 h-4 cursor-pointer"
+                                        />
+                                        <span className="text-sm text-gray-900">{item}</span>
+                                      </label>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            // Direct items (like Sports)
+                            <div className="grid grid-cols-2 gap-2">
+                              {(items as string[]).map(item => (
+                                <label
+                                  key={item}
+                                  className="flex items-center space-x-2 cursor-pointer"
+                                >
+                                  <input
+                                    type="checkbox"
+                                    checked={selectedInterests.includes(item)}
+                                    onChange={() => toggleInterest(item)}
+                                    className="rounded w-4 h-4 cursor-pointer"
+                                  />
+                                  <span className="text-sm text-gray-900">{item}</span>
+                                </label>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   ))}
-                </div>
-
-                <div className="flex space-x-2">
-                  <input
-                    type="text"
-                    value={newInterest}
-                    onChange={(e) => setNewInterest(e.target.value)}
-                    onKeyPress={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        addInterest();
-                      }
-                    }}
-                    className="flex-1 border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Add interest (e.g., Tech, Art, Sports)..."
-                    maxLength={50}
-                  />
-                  <button
-                    onClick={addInterest}
-                    disabled={!newInterest.trim()}
-                    className="bg-black text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-gray-800 transition disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    Add
-                  </button>
                 </div>
               </div>
             </div>
