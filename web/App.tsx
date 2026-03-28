@@ -130,14 +130,17 @@ const authUserToUser = (authUser: AuthUser): User => ({
   id: authUser.id,
   name: authUser.name,
   avatar: authUser.avatar ?? 'https://picsum.photos/200',
-  bio: authUser.bio ?? '',
+  bio: authUser.bio,
   interests: authUser.interests ? Object.keys(authUser.interests) : [],
   interestRatings: authUser.interests ?? {},
   profession: authUser.profession,
   age: authUser.age,
+  dob: authUser.dob,
+  gender: authUser.gender,
+  education: authUser.education,
   connectionsCount: authUser.connectionsCount ?? 0,
   photos: authUser.photos ?? [],
-});
+  });
 
 const MOCK_LIVE_VISIT: Visit = {
   id: 'live1',
@@ -1077,8 +1080,11 @@ const App: React.FC = () => {
   const ProfileTab = () => {
       const [isEditing, setIsEditing] = useState(false);
       const [editName, setEditName] = useState(currentUser.name);
-      const [editProfession, setEditProfession] = useState(currentUser.profession);
-      const [editBio, setEditBio] = useState(currentUser.bio);
+      const [editProfession, setEditProfession] = useState(currentUser.profession ?? '');
+      const [editBio, setEditBio] = useState(currentUser.bio ?? '');
+      const [editDob, setEditDob] = useState(currentUser.dob ?? '');
+      const [editGender, setEditGender] = useState(currentUser.gender ?? '');
+      const [editEducation, setEditEducation] = useState(currentUser.education ?? '');
       const [photos, setPhotos] = useState<string[]>(currentUser.photos || []);
       const [interests, setInterests] = useState<Record<string, number>>(currentUser.interestRatings || {});
       const [newInterest, setNewInterest] = useState('');
@@ -1093,6 +1099,9 @@ const App: React.FC = () => {
               name: editName,
               profession: editProfession,
               bio: editBio,
+              dob: editDob,
+              gender: editGender,
+              education: editEducation,
               photos,
               avatar: photos.length > 0 ? photos[0] : currentUser.avatar,
               interests: interests as Record<string, number>,
@@ -1195,7 +1204,72 @@ const App: React.FC = () => {
                        )}
                    </div>
 
-                   <div className="mb-6"><h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">About</h3>{isEditing ? <textarea value={editBio} onChange={e=>setEditBio(e.target.value)} className="w-full border rounded-lg p-2 text-sm h-24 bg-white text-gray-900"/> : <p className="text-gray-800 leading-relaxed text-sm">{editBio}</p>}</div>
+                   <div className="mb-6">
+                       <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">About</h3>
+                       {isEditing ? <textarea value={editBio} onChange={e=>setEditBio(e.target.value)} className="w-full border rounded-lg p-2 text-sm h-24 bg-white text-gray-900"/> : <p className="text-gray-800 leading-relaxed text-sm">{editBio || 'No bio added'}</p>}
+                   </div>
+
+                   {/* Profile Details Section */}
+                   <div className="mb-6 bg-gray-50 p-4 rounded-xl space-y-4">
+                       <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider">Details</h3>
+                       
+                       {/* Date of Birth */}
+                       <div>
+                           <label className="block text-xs font-bold text-gray-600 mb-1">Date of Birth</label>
+                           {isEditing ? (
+                               <input 
+                                   type="date" 
+                                   value={editDob} 
+                                   onChange={(e) => setEditDob(e.target.value)} 
+                                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white text-gray-900"
+                               />
+                           ) : (
+                               <p className="text-sm text-gray-800">{editDob || 'Not specified'}</p>
+                           )}
+                       </div>
+
+                       {/* Gender */}
+                       <div>
+                           <label className="block text-xs font-bold text-gray-600 mb-1">Gender</label>
+                           {isEditing ? (
+                               <select 
+                                   value={editGender} 
+                                   onChange={(e) => setEditGender(e.target.value)} 
+                                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white text-gray-900"
+                               >
+                                   <option value="">Select gender</option>
+                                   <option value="Male">Male</option>
+                                   <option value="Female">Female</option>
+                                   <option value="Non-binary">Non-binary</option>
+                                   <option value="Prefer not to say">Prefer not to say</option>
+                               </select>
+                           ) : (
+                               <p className="text-sm text-gray-800">{editGender || 'Not specified'}</p>
+                           )}
+                       </div>
+
+                       {/* Education */}
+                       <div>
+                           <label className="block text-xs font-bold text-gray-600 mb-1">Education</label>
+                           {isEditing ? (
+                               <select 
+                                   value={editEducation} 
+                                   onChange={(e) => setEditEducation(e.target.value)} 
+                                   className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white text-gray-900"
+                               >
+                                   <option value="">Select education</option>
+                                   <option value="High School">High School</option>
+                                   <option value="Associate Degree">Associate Degree</option>
+                                   <option value="Bachelor Degree">Bachelor Degree</option>
+                                   <option value="Master Degree">Master Degree</option>
+                                   <option value="PhD">PhD</option>
+                                   <option value="Other">Other</option>
+                               </select>
+                           ) : (
+                               <p className="text-sm text-gray-800">{editEducation || 'Not specified'}</p>
+                           )}
+                       </div>
+                   </div>
 
                    {/* Logout */}
                    <button
@@ -1312,21 +1386,27 @@ const App: React.FC = () => {
                  {/* Profile Details Section */}
                  <div className="mb-6 bg-gray-50 p-4 rounded-xl space-y-3">
                      {viewingChildProfile.gender && (
-                         <div className="flex justify-between">
+                         <div className="flex justify-between items-center">
                              <span className="text-sm font-medium text-gray-600">Gender</span>
                              <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.gender}</span>
                          </div>
                      )}
                      {viewingChildProfile.dob && (
-                         <div className="flex justify-between">
+                         <div className="flex justify-between items-center">
                              <span className="text-sm font-medium text-gray-600">Date of Birth</span>
                              <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.dob}</span>
                          </div>
                      )}
                      {viewingChildProfile.education && (
-                         <div className="flex justify-between">
+                         <div className="flex justify-between items-center">
                              <span className="text-sm font-medium text-gray-600">Education</span>
                              <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.education}</span>
+                         </div>
+                     )}
+                     {viewingChildProfile.profession && (
+                         <div className="flex justify-between items-center">
+                             <span className="text-sm font-medium text-gray-600">Profession</span>
+                             <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.profession}</span>
                          </div>
                      )}
                  </div>
