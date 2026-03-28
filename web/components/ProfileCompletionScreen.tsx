@@ -61,6 +61,8 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
   const [editBio, setEditBio] = useState(user.bio ?? '');
   const [editProfession, setEditProfession] = useState(user.profession ?? '');
   const [dob, setDob] = useState(user.dob ?? '');
+  const [gender, setGender] = useState(user.gender ?? '');
+  const [education, setEducation] = useState(user.education ?? '');
   const [selectedInterests, setSelectedInterests] = useState<string[]>(
     user.interests ? Object.keys(user.interests) : []
   );
@@ -139,6 +141,8 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
         bio: editBio,
         profession: editProfession,
         dob,
+        gender,
+        education,
         photos,
         avatar: photos.length > 0 ? photos[0] : user.avatar,
         interests: interestsRecord,
@@ -236,28 +240,6 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
                 <h3 className="text-lg font-bold text-gray-900 mb-4">Tell Us About Yourself</h3>
 
                 <div className="mb-6">
-                  <label className="block text-sm font-bold text-gray-700 mb-2">Date of Birth</label>
-                  <input
-                    type="date"
-                    value={dob}
-                    onChange={(e) => setDob(e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-
-                <div className="mb-6">
-                  <label className="block text-sm font-bold text-gray-700 mb-2">Bio</label>
-                  <textarea
-                    value={editBio}
-                    onChange={(e) => setEditBio(e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg p-3 text-sm h-24 bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="Tell us about yourself..."
-                    maxLength={500}
-                  />
-                  <p className="text-xs text-gray-500 mt-1">{editBio.length}/500</p>
-                </div>
-
-                <div>
                   <label className="block text-sm font-bold text-gray-700 mb-2">Profession</label>
                   <input
                     type="text"
@@ -267,6 +249,38 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
                     placeholder="e.g., Software Engineer, Designer, etc."
                     maxLength={100}
                   />
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-bold text-gray-700 mb-2">Gender</label>
+                  <select
+                    value={gender}
+                    onChange={(e) => setGender(e.target.value)}
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="">Select your gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Non-binary">Non-binary</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-gray-700 mb-2">Education</label>
+                  <select
+                    value={education}
+                    onChange={(e) => setEducation(e.target.value)}
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="">Select your education level</option>
+                    <option value="High School">High School</option>
+                    <option value="Associate Degree">Associate Degree</option>
+                    <option value="Bachelor Degree">Bachelor Degree</option>
+                    <option value="Master Degree">Master Degree</option>
+                    <option value="PhD">PhD</option>
+                    <option value="Other">Other</option>
+                  </select>
                 </div>
               </div>
             </div>
