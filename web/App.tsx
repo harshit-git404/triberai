@@ -1308,6 +1308,28 @@ const App: React.FC = () => {
                      )}
                      <p className="text-sm text-gray-500 font-medium mt-1">{viewingChildProfile.connectionsCount || 0} Connections</p>
                  </div>
+
+                 {/* Profile Details Section */}
+                 <div className="mb-6 bg-gray-50 p-4 rounded-xl space-y-3">
+                     {viewingChildProfile.gender && (
+                         <div className="flex justify-between">
+                             <span className="text-sm font-medium text-gray-600">Gender</span>
+                             <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.gender}</span>
+                         </div>
+                     )}
+                     {viewingChildProfile.dob && (
+                         <div className="flex justify-between">
+                             <span className="text-sm font-medium text-gray-600">Date of Birth</span>
+                             <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.dob}</span>
+                         </div>
+                     )}
+                     {viewingChildProfile.education && (
+                         <div className="flex justify-between">
+                             <span className="text-sm font-medium text-gray-600">Education</span>
+                             <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.education}</span>
+                         </div>
+                     )}
+                 </div>
                  <div className="flex justify-center space-x-3 mb-8">
                      <button onClick={() => handleStartChat(viewingChildProfile)} className="bg-blue-600 text-white px-6 py-2 rounded-full font-bold shadow-md active:scale-95 transition-transform">Chat</button>
                      {(() => {
@@ -1359,7 +1381,12 @@ const App: React.FC = () => {
                          ))}
                      </div>
                  </div>
-                 <div className="mb-6"><h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">About</h3><p className="text-gray-800 leading-relaxed text-sm">{viewingChildProfile.bio || 'No bio available.'}</p></div>
+                 {viewingChildProfile.bio && (
+                     <div className="mb-6 bg-gray-50 p-4 rounded-xl">
+                         <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-2">About</h3>
+                         <p className="text-gray-800 leading-relaxed text-sm">{viewingChildProfile.bio}</p>
+                     </div>
+                 )}
               </div>
           </div>
       )
