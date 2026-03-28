@@ -108,7 +108,7 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
 
   // Step handlers
   const handleNextStep = () => {
-    if (currentStep === 2 && photos.length === 0) {
+    if (currentStep === 1 && photos.length === 0) {
       alert('Please add at least one photo');
       return;
     }
@@ -186,8 +186,59 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
 
         {/* Content */}
         <div className="flex-1 p-6 overflow-y-auto">
-          {/* Step 1: Bio & Personal Info */}
+          {/* Step 1: Photos */}
           {currentStep === 1 && (
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 mb-4">Add Your Photos</h3>
+                <p className="text-sm text-gray-600 mb-4">
+                  Add at least one photo to continue. Your first photo will be your profile picture.
+                </p>
+
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  className="hidden"
+                  accept="image/*"
+                  onChange={handleFileChange}
+                />
+
+                <div className="grid grid-cols-3 gap-2 mb-4">
+                  {photos.map((url, i) => (
+                    <div
+                      key={i}
+                      className={`relative rounded-xl overflow-hidden bg-gray-100 aspect-square ${
+                        i === 0 ? 'col-span-2 row-span-2' : ''
+                      }`}
+                    >
+                      <img src={url} className="w-full h-full object-cover" alt={`photo-${i}`} />
+                      <button
+                        onClick={() => removePhoto(i)}
+                        className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-md hover:bg-red-600"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                  {photos.length < 6 && (
+                    <button
+                      onClick={() => fileInputRef.current?.click()}
+                      className="col-span-1 rounded-xl border-2 border-dashed border-gray-300 hover:border-blue-400 flex items-center justify-center bg-gray-50 hover:bg-blue-50 transition cursor-pointer"
+                    >
+                      <span className="text-2xl text-gray-400">+</span>
+                    </button>
+                  )}
+                </div>
+
+                <p className="text-xs text-gray-500">
+                  {photos.length}/6 photos uploaded • {photos.length === 0 && 'Add at least 1 photo to continue'}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Bio & Personal Info */}
+          {currentStep === 2 && (
             <div className="space-y-6">
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-4">Tell Us About Yourself</h3>
@@ -260,57 +311,6 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
                     <option value="Other">Other</option>
                   </select>
                 </div>
-              </div>
-            </div>
-          )}
-
-          {/* Step 2: Photos */}
-          {currentStep === 2 && (
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Add Your Photos</h3>
-                <p className="text-sm text-gray-600 mb-4">
-                  Add at least one photo to continue. Your first photo will be your profile picture.
-                </p>
-
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  className="hidden"
-                  accept="image/*"
-                  onChange={handleFileChange}
-                />
-
-                <div className="grid grid-cols-3 gap-2 mb-4">
-                  {photos.map((url, i) => (
-                    <div
-                      key={i}
-                      className={`relative rounded-xl overflow-hidden bg-gray-100 aspect-square ${
-                        i === 0 ? 'col-span-2 row-span-2' : ''
-                      }`}
-                    >
-                      <img src={url} className="w-full h-full object-cover" alt={`photo-${i}`} />
-                      <button
-                        onClick={() => removePhoto(i)}
-                        className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-md hover:bg-red-600"
-                      >
-                        ×
-                      </button>
-                    </div>
-                  ))}
-                  {photos.length < 6 && (
-                    <button
-                      onClick={() => fileInputRef.current?.click()}
-                      className="col-span-1 rounded-xl border-2 border-dashed border-gray-300 hover:border-blue-400 flex items-center justify-center bg-gray-50 hover:bg-blue-50 transition cursor-pointer"
-                    >
-                      <span className="text-2xl text-gray-400">+</span>
-                    </button>
-                  )}
-                </div>
-
-                <p className="text-xs text-gray-500">
-                  {photos.length}/6 photos uploaded • {photos.length === 0 && 'Add at least 1 photo to continue'}
-                </p>
               </div>
             </div>
           )}
@@ -429,22 +429,30 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
               Back
             </button>
           )}
-          {currentStep < 3 && (
+          {currentStep === 1 && (
             <button
               onClick={handleNextStep}
-              disabled={currentStep === 2 && photos.length === 0}
+              disabled={photos.length === 0}
               className="flex-1 bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Next
             </button>
           )}
           {currentStep === 2 && (
-            <button
-              onClick={handleSkip}
-              className="flex-1 border border-gray-300 text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-colors"
-            >
-              Skip
-            </button>
+            <>
+              <button
+                onClick={handleSkip}
+                className="flex-1 border border-gray-300 text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-colors"
+              >
+                Skip
+              </button>
+              <button
+                onClick={handleNextStep}
+                className="flex-1 bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors"
+              >
+                Next
+              </button>
+            </>
           )}
           {currentStep === 3 && (
             <>
