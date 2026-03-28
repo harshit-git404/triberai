@@ -24,7 +24,7 @@ const INTEREST_CATEGORIES: Record<string, any> = {
   },
   Entertainment: {
     emoji: '🎬',
-    items: ['🎬 Movies', '📺 TV Shows', '🎮 Gaming', 'anime Anime', '📚 Comics', '📖 Books', '🎙️ Podcasts'],
+    items: ['🎬 Movies', '📺 TV Shows', '🎮 Gaming', '🍿 Anime', '📚 Comics', '📖 Books', '🎙️ Podcasts'],
   },
   Technology: {
     emoji: '💻',
@@ -57,12 +57,12 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
   const [isSaving, setIsSaving] = useState(false);
 
   // Form state
-  const [photos, setPhotos] = useState<string[]>(user.photos ?? []);
   const [editBio, setEditBio] = useState(user.bio ?? '');
   const [editProfession, setEditProfession] = useState(user.profession ?? '');
   const [dob, setDob] = useState(user.dob ?? '');
   const [gender, setGender] = useState(user.gender ?? '');
   const [education, setEducation] = useState(user.education ?? '');
+  const [photos, setPhotos] = useState<string[]>(user.photos ?? []);
   const [selectedInterests, setSelectedInterests] = useState<string[]>(
     user.interests ? Object.keys(user.interests) : []
   );
@@ -102,9 +102,13 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
     );
   };
 
+  const removeInterest = (interest: string) => {
+    setSelectedInterests(prev => prev.filter(i => i !== interest));
+  };
+
   // Step handlers
   const handleNextStep = () => {
-    if (currentStep === 1 && photos.length === 0) {
+    if (currentStep === 2 && photos.length === 0) {
       alert('Please add at least one photo');
       return;
     }
@@ -182,8 +186,86 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
 
         {/* Content */}
         <div className="flex-1 p-6 overflow-y-auto">
-          {/* Step 1: Photos */}
+          {/* Step 1: Bio & Personal Info */}
           {currentStep === 1 && (
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-bold text-gray-900 mb-4">Tell Us About Yourself</h3>
+                <p className="text-sm text-gray-600 mb-6">
+                  Share your information to help others get to know you better.
+                </p>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-bold text-gray-700 mb-2">Bio</label>
+                  <textarea
+                    value={editBio}
+                    onChange={(e) => setEditBio(e.target.value)}
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 h-24 resize-none"
+                    placeholder="Tell us about yourself..."
+                    maxLength={500}
+                  />
+                  <p className="text-xs text-gray-500 mt-1">{editBio.length}/500 characters</p>
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-bold text-gray-700 mb-2">Profession</label>
+                  <input
+                    type="text"
+                    value={editProfession}
+                    onChange={(e) => setEditProfession(e.target.value)}
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="e.g., Software Engineer, Designer, etc."
+                    maxLength={100}
+                  />
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-bold text-gray-700 mb-2">Date of Birth</label>
+                  <input
+                    type="date"
+                    value={dob}
+                    onChange={(e) => setDob(e.target.value)}
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-bold text-gray-700 mb-2">Gender</label>
+                  <select
+                    value={gender}
+                    onChange={(e) => setGender(e.target.value)}
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="">Select your gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Non-binary">Non-binary</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-gray-700 mb-2">Education</label>
+                  <select
+                    value={education}
+                    onChange={(e) => setEducation(e.target.value)}
+                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  >
+                    <option value="">Select your education level</option>
+                    <option value="High School">High School</option>
+                    <option value="Associate Degree">Associate Degree</option>
+                    <option value="Bachelor Degree">Bachelor Degree</option>
+                    <option value="Master Degree">Master Degree</option>
+                    <option value="PhD">PhD</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Step 2: Photos */}
+          {currentStep === 2 && (
             <div className="space-y-6">
               <div>
                 <h3 className="text-lg font-bold text-gray-900 mb-4">Add Your Photos</h3>
@@ -233,59 +315,6 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
             </div>
           )}
 
-          {/* Step 2: Bio & DOB */}
-          {currentStep === 2 && (
-            <div className="space-y-6">
-              <div>
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Tell Us About Yourself</h3>
-
-                <div className="mb-6">
-                  <label className="block text-sm font-bold text-gray-700 mb-2">Profession</label>
-                  <input
-                    type="text"
-                    value={editProfession}
-                    onChange={(e) => setEditProfession(e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    placeholder="e.g., Software Engineer, Designer, etc."
-                    maxLength={100}
-                  />
-                </div>
-
-                <div className="mb-6">
-                  <label className="block text-sm font-bold text-gray-700 mb-2">Gender</label>
-                  <select
-                    value={gender}
-                    onChange={(e) => setGender(e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  >
-                    <option value="">Select your gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                    <option value="Non-binary">Non-binary</option>
-                    <option value="Prefer not to say">Prefer not to say</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">Education</label>
-                  <select
-                    value={education}
-                    onChange={(e) => setEducation(e.target.value)}
-                    className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  >
-                    <option value="">Select your education level</option>
-                    <option value="High School">High School</option>
-                    <option value="Associate Degree">Associate Degree</option>
-                    <option value="Bachelor Degree">Bachelor Degree</option>
-                    <option value="Master Degree">Master Degree</option>
-                    <option value="PhD">PhD</option>
-                    <option value="Other">Other</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          )}
-
           {/* Step 3: Interests */}
           {currentStep === 3 && (
             <div className="space-y-6">
@@ -297,22 +326,17 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
 
                 {/* Selected Interests Display */}
                 {selectedInterests.length > 0 && (
-                  <div className="mb-6 p-4 bg-blue-50 rounded-lg">
-                    <p className="text-xs font-semibold text-gray-600 mb-2">Selected ({selectedInterests.length})</p>
+                  <div className="mb-6 bg-blue-50 p-4 rounded-lg">
+                    <p className="text-xs font-bold text-gray-600 mb-2">Selected ({selectedInterests.length})</p>
                     <div className="flex flex-wrap gap-2">
                       {selectedInterests.map(interest => (
-                        <div
+                        <button
                           key={interest}
-                          className="bg-blue-600 text-white text-xs font-semibold px-3 py-1 rounded-full flex items-center gap-2"
+                          onClick={() => removeInterest(interest)}
+                          className="bg-blue-500 text-white text-xs px-3 py-1 rounded-full hover:bg-blue-600 transition flex items-center gap-1"
                         >
-                          {interest}
-                          <button
-                            onClick={() => toggleInterest(interest)}
-                            className="hover:text-blue-200"
-                          >
-                            ×
-                          </button>
-                        </div>
+                          {interest} <span>×</span>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -396,7 +420,7 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
         </div>
 
         {/* Footer Buttons */}
-        <div className="sticky bottom-0 bg-white border-t px-6 py-4 flex gap-3">
+        <div className="sticky bottom-0 bg-white border-t px-6 py-4 flex space-x-3">
           {currentStep > 1 && (
             <button
               onClick={handleBack}
@@ -405,28 +429,23 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
               Back
             </button>
           )}
-
           {currentStep < 3 && (
-            <>
-              <button
-                onClick={handleNextStep}
-                disabled={currentStep === 1 && photos.length === 0}
-                className="flex-1 bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Next
-              </button>
-            </>
+            <button
+              onClick={handleNextStep}
+              disabled={currentStep === 2 && photos.length === 0}
+              className="flex-1 bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Next
+            </button>
           )}
-
           {currentStep === 2 && (
             <button
-              onClick={() => setCurrentStep(3)}
+              onClick={handleSkip}
               className="flex-1 border border-gray-300 text-gray-700 font-semibold py-3 rounded-xl hover:bg-gray-50 transition-colors"
             >
               Skip
             </button>
           )}
-
           {currentStep === 3 && (
             <>
               <button
@@ -440,7 +459,7 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
                 disabled={isSaving}
                 className="flex-1 bg-blue-600 text-white font-semibold py-3 rounded-xl hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {isSaving ? 'Saving...' : 'Complete'}
+                {isSaving ? 'Saving...' : 'Complete Profile'}
               </button>
             </>
           )}
