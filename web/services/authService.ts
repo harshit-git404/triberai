@@ -85,6 +85,23 @@ class WebAuthService {
     return data.user as AuthUser;
   }
 
+  async loginWithGoogle(token: string): Promise<AuthUser> {
+    const res = await fetch(`${API_URL}/api/auth/google`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token }),
+    });
+
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error((err as any).message || 'Google sign-in failed. Please try again.');
+    }
+
+    const data = await res.json();
+    this._storeSession(data);
+    return data.user as AuthUser;
+  }
+
   /**
    * Silently refresh the access token using the stored refresh token.
    * Returns the new access token on success, null on failure.

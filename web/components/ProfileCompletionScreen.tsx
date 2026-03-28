@@ -203,31 +203,37 @@ export const ProfileCompletionScreen: React.FC<ProfileCompletionScreenProps> = (
                   onChange={handleFileChange}
                 />
 
-                <div className="grid grid-cols-3 gap-2 mb-4">
-                  {photos.map((url, i) => (
+                <div className="grid grid-cols-3 gap-3 mb-4">
+                  {Array.from({ length: 6 }).map((_, i) => (
                     <div
                       key={i}
-                      className={`relative rounded-xl overflow-hidden bg-gray-100 aspect-square ${
-                        i === 0 ? 'col-span-2 row-span-2' : ''
-                      }`}
+                      className="relative rounded-xl overflow-hidden bg-gray-100 aspect-square"
                     >
-                      <img src={url} className="w-full h-full object-cover" alt={`photo-${i}`} />
-                      <button
-                        onClick={() => removePhoto(i)}
-                        className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-md hover:bg-red-600"
-                      >
-                        ×
-                      </button>
+                      {photos[i] ? (
+                        <>
+                          <img src={photos[i]} className="w-full h-full object-cover" alt={`photo-${i}`} />
+                          {i === 0 && (
+                            <div className="absolute bottom-2 right-2 bg-black text-white px-2 py-1 rounded text-xs font-semibold">
+                              main
+                            </div>
+                          )}
+                          <button
+                            onClick={() => removePhoto(i)}
+                            className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold shadow-md hover:bg-red-600"
+                          >
+                            ×
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          onClick={() => fileInputRef.current?.click()}
+                          className="w-full h-full rounded-xl border-2 border-dashed border-gray-300 hover:border-blue-400 flex items-center justify-center bg-gray-50 hover:bg-blue-50 transition cursor-pointer"
+                        >
+                          <span className="text-2xl text-gray-400">+</span>
+                        </button>
+                      )}
                     </div>
                   ))}
-                  {photos.length < 6 && (
-                    <button
-                      onClick={() => fileInputRef.current?.click()}
-                      className="col-span-1 rounded-xl border-2 border-dashed border-gray-300 hover:border-blue-400 flex items-center justify-center bg-gray-50 hover:bg-blue-50 transition cursor-pointer"
-                    >
-                      <span className="text-2xl text-gray-400">+</span>
-                    </button>
-                  )}
                 </div>
 
                 <p className="text-xs text-gray-500">
