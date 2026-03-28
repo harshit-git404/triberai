@@ -1,10 +1,10 @@
 // API Configuration
 export const API_BASE_URL = __DEV__
-  ? 'http://localhost:4000/api'  // Backend runs on port 4000
+  ? 'http://192.168.56.1:4000/api'  // Backend runs on port 4000 for local network
   : 'https://api.socialai.app/api';
 
 export const SOCKET_URL = __DEV__
-  ? 'http://localhost:4000'  // Backend runs on port 4000
+  ? 'http://192.168.56.1:4000'  // Backend runs on port 4000 for local network
   : 'https://api.socialai.app';
 
 // Storage Keys
