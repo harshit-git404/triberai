@@ -6,11 +6,14 @@ export interface User {
   id: string;
   name: string;
   avatar: string;
-  bio: string;
+  bio?: string;
   interests: string[];
   photos?: string[];
   profession?: string;
   age?: number;
+  dob?: string; // Date of birth
+  gender?: string;
+  education?: string;
   interestRatings?: Record<string, number>; // e.g. {'Tech': 5, 'Design': 4}
   connectionsCount?: number;
   distance?: number; // Distance in miles/km

@@ -130,14 +130,17 @@ const authUserToUser = (authUser: AuthUser): User => ({
   id: authUser.id,
   name: authUser.name,
   avatar: authUser.avatar ?? 'https://picsum.photos/200',
-  bio: authUser.bio ?? '',
+  bio: authUser.bio,
   interests: authUser.interests ? Object.keys(authUser.interests) : [],
   interestRatings: authUser.interests ?? {},
   profession: authUser.profession,
   age: authUser.age,
+  dob: authUser.dob,
+  gender: authUser.gender,
+  education: authUser.education,
   connectionsCount: authUser.connectionsCount ?? 0,
   photos: authUser.photos ?? [],
-});
+  });
 
 const MOCK_LIVE_VISIT: Visit = {
   id: 'live1',
@@ -1312,21 +1315,27 @@ const App: React.FC = () => {
                  {/* Profile Details Section */}
                  <div className="mb-6 bg-gray-50 p-4 rounded-xl space-y-3">
                      {viewingChildProfile.gender && (
-                         <div className="flex justify-between">
+                         <div className="flex justify-between items-center">
                              <span className="text-sm font-medium text-gray-600">Gender</span>
                              <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.gender}</span>
                          </div>
                      )}
                      {viewingChildProfile.dob && (
-                         <div className="flex justify-between">
+                         <div className="flex justify-between items-center">
                              <span className="text-sm font-medium text-gray-600">Date of Birth</span>
                              <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.dob}</span>
                          </div>
                      )}
                      {viewingChildProfile.education && (
-                         <div className="flex justify-between">
+                         <div className="flex justify-between items-center">
                              <span className="text-sm font-medium text-gray-600">Education</span>
                              <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.education}</span>
+                         </div>
+                     )}
+                     {viewingChildProfile.profession && (
+                         <div className="flex justify-between items-center">
+                             <span className="text-sm font-medium text-gray-600">Profession</span>
+                             <span className="text-sm text-gray-900 font-medium">{viewingChildProfile.profession}</span>
                          </div>
                      )}
                  </div>
