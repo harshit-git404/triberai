@@ -1,16 +1,17 @@
 import { useEffect } from 'react';
 
-import { getHealth } from '../services/api/health';
+import { authStore } from '../features/auth/store/auth.store';
 
 export default function IndexRoute() {
   useEffect(() => {
-    void getHealth()
-      .then((response) => {
-        console.log('API connected');
-        console.log(response);
+    void authStore
+      .loadUser()
+      .then(() => {
+        console.log('auth ready');
+        console.log(authStore.getState());
       })
       .catch((error) => {
-        console.error('API connection failed', error);
+        console.error('auth init failed', error);
       });
   }, []);
 
