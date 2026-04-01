@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 16,
     paddingTop: 12,
-    paddingBottom: 8,
+    paddingBottom: 0,
   },
   title: {
     fontSize: 22,
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 16,
     fontWeight: '600',
-    marginBottom: 6,
+    marginBottom: 4,
     textAlign: 'center',
   },
   emptySubtitle: {

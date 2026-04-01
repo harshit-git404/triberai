@@ -87,7 +87,7 @@ export default function EditProfileScreen() {
         )}
       />
 
-      <Pressable onPress={onSave} style={buttonStyles.primaryButton}>
+      <Pressable onPress={onSave} style={[buttonStyles.primaryButton, styles.primaryButtonSpacing]}>
         <Text style={buttonStyles.primaryButtonText}>Save Profile</Text>
       </Pressable>
 
@@ -95,7 +95,7 @@ export default function EditProfileScreen() {
         onPress={() => {
           router.back();
         }}
-        style={buttonStyles.secondaryButton}
+        style={[buttonStyles.secondaryButton, styles.secondaryButtonSpacing]}
       >
         <Text style={buttonStyles.secondaryButtonText}>Cancel</Text>
       </Pressable>
@@ -108,19 +108,26 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     padding: 24,
-    gap: 12,
   },
   title: {
     fontSize: 22,
     fontWeight: '600',
+    marginBottom: 20,
   },
   input: {
     borderWidth: 1,
     borderColor: '#ccc',
     padding: 12,
     borderRadius: 8,
+    marginBottom: 12,
   },
   multilineInput: {
     minHeight: 120,
+  },
+  primaryButtonSpacing: {
+    marginTop: -4,
+  },
+  secondaryButtonSpacing: {
+    marginTop: 12,
   },
 });

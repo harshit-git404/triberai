@@ -146,7 +146,8 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingBottom: 8,
+    paddingTop: 12,
+    paddingBottom: 0,
   },
   headerLeft: {
     flexDirection: 'row',
@@ -177,7 +178,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     paddingHorizontal: 16,
-    marginBottom: 10,
+    marginTop: 20,
+    marginBottom: 20,
   },
   listContent: {
     paddingHorizontal: 16,
@@ -217,7 +219,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 16,
     fontWeight: '600',
-    marginBottom: 6,
+    marginBottom: 4,
     textAlign: 'center',
   },
   emptySubtitle: {

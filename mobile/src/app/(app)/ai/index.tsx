@@ -201,7 +201,7 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 16,
     paddingTop: 12,
-    paddingBottom: 8,
+    paddingBottom: 0,
   },
   title: {
     fontSize: 22,
@@ -209,26 +209,28 @@ const styles = StyleSheet.create({
   },
   emptyState: {
     alignItems: 'center',
-    marginTop: 80,
-    paddingHorizontal: 24,
+    marginTop: 20,
+    paddingHorizontal: 16,
   },
   emptyTitle: {
     fontSize: 16,
     fontWeight: '600',
-    marginBottom: 6,
+    marginBottom: 4,
     textAlign: 'center',
   },
   emptySubtitle: {
     color: '#64748b',
     textAlign: 'center',
     fontSize: 14,
+    marginBottom: 8,
   },
   suggestionsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 8,
-    marginBottom: 10,
-    paddingHorizontal: 14,
+    marginTop: 20,
+    marginBottom: 8,
+    paddingHorizontal: 16,
   },
   suggestionChip: {
     backgroundColor: '#eef2ff',
@@ -245,8 +247,8 @@ const styles = StyleSheet.create({
   },
   messagesWrapper: {
     flex: 1,
-    paddingHorizontal: 14,
-    paddingTop: 10,
+    paddingHorizontal: 16,
+    paddingTop: 20,
   },
   messagesList: {
     paddingBottom: 120,
@@ -279,15 +281,16 @@ const styles = StyleSheet.create({
     color: '#111',
   },
   loadingText: {
-    paddingHorizontal: 12,
-    marginBottom: 6,
+    paddingHorizontal: 16,
+    marginBottom: 8,
     color: '#64748b',
     fontSize: 12,
   },
   inputRow: {
     flexDirection: 'row',
     gap: 8,
-    padding: 12,
+    paddingHorizontal: 16,
+    paddingTop: 12,
     paddingBottom: 24,
   },
   input: {

@@ -224,7 +224,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingHorizontal: 16,
-    marginBottom: 12,
+    paddingTop: 12,
+    marginBottom: 20,
     marginHorizontal: -16,
   },
   backArrow: {
@@ -236,7 +237,7 @@ const styles = StyleSheet.create({
   },
   fieldGroup: {
     gap: 6,
-    marginBottom: 14,
+    marginBottom: 12,
   },
   label: {
     fontSize: 14,
@@ -272,6 +273,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   primaryButton: {
-    marginTop: 12,
+    marginTop: -4,
   },
 });

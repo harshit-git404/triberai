@@ -40,7 +40,7 @@ export default function ChatScreen() {
             </Text>
           </View>
         ) : (
-          <View>
+          <View style={styles.listSection}>
             {chats.map((chat) => (
               <Pressable
                 key={chat.id}
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   header: {
     paddingHorizontal: 16,
     paddingTop: 12,
-    paddingBottom: 8,
+    paddingBottom: 0,
   },
   title: {
     fontSize: 22,
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 16,
     fontWeight: '600',
-    marginBottom: 6,
+    marginBottom: 4,
     textAlign: 'center',
   },
   emptySubtitle: {
@@ -111,6 +111,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderBottomWidth: 1,
     borderColor: '#f1f5f9',
+  },
+  listSection: {
+    marginTop: 20,
   },
   avatar: {
     width: 42,

@@ -150,9 +150,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   header: {
-    paddingHorizontal: 20,
-    paddingTop: 10,
-    paddingBottom: 10,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 0,
   },
   headerTitle: {
     fontSize: 22,
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     alignItems: 'center',
     marginHorizontal: 16,
-    marginTop: 8,
+    marginTop: 20,
     elevation: 2,
     shadowColor: '#000',
     shadowOpacity: 0.06,
@@ -215,16 +215,16 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 20,
     fontWeight: '600',
-    marginTop: 10,
+    marginTop: 8,
   },
   email: {
     fontSize: 14,
     color: '#666',
-    marginTop: 2,
+    marginTop: 4,
   },
   menuCard: {
     backgroundColor: 'white',
-    marginTop: 18,
+    marginTop: 20,
     marginHorizontal: 16,
     borderRadius: 16,
     overflow: 'hidden',
