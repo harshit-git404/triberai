@@ -1,11 +1,59 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { router, type Href } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
+const chats = [
+  {
+    id: '1',
+    name: 'Sai',
+    lastMessage: "Let's meet tomorrow",
+    time: '18:30',
+  },
+  {
+    id: '2',
+    name: 'Rahul',
+    lastMessage: 'Did you check the event?',
+    time: '17:10',
+  },
+  {
+    id: '3',
+    name: 'Priya',
+    lastMessage: 'Sounds good!',
+    time: '16:02',
+  },
+];
 
 export default function ChatScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        <Text style={styles.text}>Chat screen</Text>
+        <View style={styles.header}>
+          <Text style={styles.title}>Chat</Text>
+        </View>
+
+        <View>
+          {chats.map((chat) => (
+            <Pressable
+              key={chat.id}
+              onPress={() => {
+                router.push(`/chat/${chat.id}` as Href);
+              }}
+              style={styles.chatRow}
+            >
+              <View style={styles.avatar}>
+                <Ionicons name="person-outline" size={20} color="#555" />
+              </View>
+
+              <View style={styles.textArea}>
+                <Text style={styles.chatName}>{chat.name}</Text>
+                <Text style={styles.lastMessage}>{chat.lastMessage}</Text>
+              </View>
+
+              <Text style={styles.time}>{chat.time}</Text>
+            </Pressable>
+          ))}
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -18,11 +66,48 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    justifyContent: 'center',
-    padding: 24,
     backgroundColor: 'white',
   },
-  text: {
-    fontSize: 18,
+  header: {
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 8,
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: '600',
+  },
+  chatRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderBottomWidth: 1,
+    borderColor: '#f1f5f9',
+  },
+  avatar: {
+    width: 42,
+    height: 42,
+    borderRadius: 999,
+    backgroundColor: '#e5e7eb',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  textArea: {
+    flex: 1,
+    gap: 2,
+  },
+  chatName: {
+    fontWeight: '600',
+  },
+  lastMessage: {
+    color: '#666',
+    fontSize: 14,
+  },
+  time: {
+    fontSize: 12,
+    color: '#888',
+    textAlign: 'right',
   },
 });
