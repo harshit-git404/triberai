@@ -95,7 +95,10 @@ export default function EventsScreen() {
         </View>
       ) : events.length === 0 ? (
         <View style={styles.emptyState}>
-          <Text style={styles.contentText}>No events yet</Text>
+          <Text style={styles.emptyTitle}>No events yet</Text>
+          <Text style={styles.emptySubtitle}>
+            Create one and invite people 🚀
+          </Text>
         </View>
       ) : (
         <ScrollView contentContainerStyle={styles.listContent}>
@@ -174,8 +177,18 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 6,
   },
   contentText: {
     fontSize: 16,
+  },
+  emptyTitle: {
+    fontSize: 16,
+    textAlign: 'center',
+  },
+  emptySubtitle: {
+    fontSize: 15,
+    textAlign: 'center',
+    color: '#666',
   },
 });

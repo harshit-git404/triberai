@@ -21,6 +21,10 @@ export type EventResponse = {
   host?: {
     name?: string;
   };
+  attendees?: Array<{
+    id?: string;
+    userId?: string;
+  }>;
   createdAt?: string;
 };
 

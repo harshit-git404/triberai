@@ -12,6 +12,10 @@ type EventCardProps = {
     startTime: string;
     locationName?: string;
     imageUrl?: string | null;
+    attendees?: Array<{
+      id?: string;
+      userId?: string;
+    }>;
     host?: {
       name?: string;
     };
@@ -81,6 +85,12 @@ export function EventCard({
       <View style={styles.content}>
         <Text style={styles.title}>{event.title}</Text>
         <Text style={styles.datetime}>{formatEventDateTime(event.startTime)}</Text>
+
+        {event.attendees ? (
+          <Text style={styles.metaText}>
+            {event.attendees.length} attending
+          </Text>
+        ) : null}
 
         {event.locationName ? (
           <Text style={styles.metaText}>{event.locationName}</Text>

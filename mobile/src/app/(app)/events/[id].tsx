@@ -111,6 +111,12 @@ export default function EventDetailScreen() {
       <Text style={styles.title}>{event.title}</Text>
       <Text style={styles.datetime}>{formatEventDateTime(event.startTime)}</Text>
 
+      {event.attendees ? (
+        <Text style={styles.attendeesText}>
+          {event.attendees.length} attending
+        </Text>
+      ) : null}
+
       {event.locationName ? (
         <Text style={styles.location}>{event.locationName}</Text>
       ) : null}
@@ -156,6 +162,10 @@ const styles = StyleSheet.create({
   },
   datetime: {
     fontSize: 15,
+  },
+  attendeesText: {
+    color: '#666',
+    fontSize: 14,
   },
   location: {
     fontSize: 13,
