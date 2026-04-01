@@ -100,20 +100,15 @@ export default function AiScreen() {
                 </Text>
               </View>
             ) : (
-              <ScrollView
-                contentContainerStyle={styles.messagesList}
-                ref={scrollRef}
-                style={styles.messagesContainer}
-              >
-                {messages.map((item) => (
-                  <View
-                    key={item.id}
-                    style={[
-                      styles.messageRow,
-                      item.fromUser ? styles.messageRowUser : styles.messageRowAi,
-                    ]}
-                  >
+              <View style={styles.messagesWrapper}>
+                <ScrollView
+                  contentContainerStyle={styles.messagesList}
+                  ref={scrollRef}
+                  style={styles.messagesContainer}
+                >
+                  {messages.map((item) => (
                     <View
+                      key={item.id}
                       style={[
                         styles.messageBubble,
                         item.fromUser ? styles.userBubble : styles.aiBubble,
@@ -122,15 +117,15 @@ export default function AiScreen() {
                       <Text
                         style={[
                           styles.messageText,
-                          item.fromUser ? styles.userBubbleText : null,
+                          item.fromUser ? styles.userBubbleText : styles.aiBubbleText,
                         ]}
                       >
                         {item.text}
                       </Text>
                     </View>
-                  </View>
-                ))}
-              </ScrollView>
+                  ))}
+                </ScrollView>
+              </View>
             )}
 
             {loading ? (
@@ -202,38 +197,40 @@ const styles = StyleSheet.create({
   messagesContainer: {
     flex: 1,
   },
+  messagesWrapper: {
+    flex: 1,
+    paddingHorizontal: 14,
+    paddingTop: 10,
+  },
   messagesList: {
-    padding: 16,
     paddingBottom: 120,
   },
-  messageRow: {
-    width: '100%',
-  },
-  messageRowUser: {
-    alignItems: 'flex-end',
-  },
-  messageRowAi: {
-    alignItems: 'flex-start',
-  },
   messageBubble: {
-    padding: 10,
-    borderRadius: 12,
+    borderRadius: 18,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
     marginBottom: 8,
-    maxWidth: '80%',
+    maxWidth: '75%',
   },
   userBubble: {
-    backgroundColor: '#1d4ed8',
     alignSelf: 'flex-end',
+    backgroundColor: '#2563eb',
+    borderBottomRightRadius: 6,
   },
   aiBubble: {
-    backgroundColor: '#f1f5f9',
     alignSelf: 'flex-start',
+    backgroundColor: '#f1f5f9',
+    borderBottomLeftRadius: 6,
   },
   messageText: {
-    color: '#111',
+    fontSize: 15,
+    lineHeight: 20,
   },
   userBubbleText: {
     color: 'white',
+  },
+  aiBubbleText: {
+    color: '#111',
   },
   loadingText: {
     paddingHorizontal: 12,
