@@ -12,6 +12,8 @@ type BackendUser = {
   name: string;
   avatar?: string | null;
   avatarUrl?: string | null;
+  bio?: string | null;
+  interests?: Record<string, number> | null;
   createdAt?: string;
 };
 
@@ -21,6 +23,8 @@ function mapUser(user: BackendUser): User {
     email: user.email,
     name: user.name,
     avatarUrl: user.avatarUrl ?? user.avatar ?? undefined,
+    bio: user.bio ?? undefined,
+    interests: user.interests ? Object.keys(user.interests) : [],
     createdAt: user.createdAt,
   };
 }
