@@ -1,4 +1,6 @@
+const publicApiUrl = process.env.EXPO_PUBLIC_API_URL;
+
 export const env = {
-  apiBaseUrl: 'http://localhost:4000/api',
-  socketBaseUrl: 'http://localhost:4000',
+  apiBaseUrl: publicApiUrl ? `${publicApiUrl}/api` : '',
+  socketBaseUrl: publicApiUrl ?? '',
 } as const;

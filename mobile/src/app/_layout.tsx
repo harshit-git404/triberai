@@ -24,7 +24,7 @@ export default function RootLayout() {
 
     if (authState.isAuthenticated) {
       if (!inAppGroup) {
-        router.replace('/(app)');
+        router.replace('/(app)/chat');
       }
       return;
     }
