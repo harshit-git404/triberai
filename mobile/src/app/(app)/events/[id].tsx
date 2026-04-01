@@ -1,6 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -88,7 +89,7 @@ export default function EventDetailScreen() {
   if (isLoading) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.container}>
+        <View style={styles.statusContainer}>
           <Text>Loading...</Text>
         </View>
       </SafeAreaView>
@@ -98,7 +99,7 @@ export default function EventDetailScreen() {
   if (!event) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.container}>
+        <View style={styles.statusContainer}>
           <Text>Event not found</Text>
         </View>
       </SafeAreaView>
@@ -107,11 +108,13 @@ export default function EventDetailScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.container}>
+      <ScrollView contentContainerStyle={styles.contentContainer}>
         {event.imageUrl ? (
           <Image source={{ uri: event.imageUrl }} style={styles.image} />
         ) : (
-          <View style={styles.imagePlaceholder} />
+          <View style={styles.imagePlaceholder}>
+            <Ionicons name="image-outline" size={40} color="#94a3b8" />
+          </View>
         )}
 
         <Text style={styles.title}>{event.title}</Text>
@@ -123,26 +126,40 @@ export default function EventDetailScreen() {
           </Text>
         ) : null}
 
-        {event.locationName ? (
-          <Text style={styles.location}>{event.locationName}</Text>
-        ) : null}
+        <View style={styles.section}>
+          <Text style={styles.sectionLabel}>Location</Text>
+          <Text style={styles.locationText}>
+            {event.locationName || 'Location not available'}
+          </Text>
+        </View>
 
-        <Text style={styles.description}>
-          {event.description || 'No description'}
-        </Text>
+        <View style={styles.section}>
+          <Text style={styles.sectionLabel}>About event</Text>
+          <Text style={styles.descriptionText}>
+            {event.description || 'No description'}
+          </Text>
+        </View>
 
         <Pressable
           disabled={isJoining || isJoined}
           onPress={() => {
             void handleJoin();
           }}
-          style={[styles.joinButton, isJoined ? styles.joinedButton : null]}
+          style={[
+            styles.joinButton,
+            isJoined ? styles.joinedButton : null,
+          ]}
         >
-          <Text style={styles.joinButtonText}>
+          <Text
+            style={[
+              styles.joinButtonText,
+              isJoined ? styles.joinedButtonText : null,
+            ]}
+          >
             {isJoined ? 'Joined ✓' : isJoining ? 'Joining...' : 'Join'}
           </Text>
         </Pressable>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -152,51 +169,71 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'white',
   },
-  container: {
+  statusContainer: {
     flex: 1,
-    padding: 16,
-    gap: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
     backgroundColor: 'white',
+  },
+  contentContainer: {
+    padding: 16,
+    gap: 14,
   },
   image: {
     height: 180,
     width: '100%',
-    borderRadius: 12,
+    borderRadius: 14,
   },
   imagePlaceholder: {
     height: 180,
-    backgroundColor: '#eee',
-    borderRadius: 12,
+    backgroundColor: '#f1f5f9',
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   title: {
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: '600',
   },
   datetime: {
+    color: '#444',
     fontSize: 15,
   },
   attendeesText: {
     color: '#666',
     fontSize: 14,
   },
-  location: {
-    fontSize: 13,
-    color: '#666',
+  section: {
+    gap: 6,
   },
-  description: {
+  sectionLabel: {
+    fontSize: 13,
+    color: '#888',
+  },
+  locationText: {
+    fontSize: 15,
+  },
+  descriptionText: {
+    lineHeight: 20,
+    color: '#333',
     fontSize: 15,
   },
   joinButton: {
-    alignSelf: 'flex-start',
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    borderWidth: 1,
-    borderRadius: 8,
+    marginTop: 10,
+    backgroundColor: '#1d4ed8',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
   },
   joinedButton: {
-    backgroundColor: '#ddd',
+    backgroundColor: '#e5e7eb',
   },
   joinButtonText: {
-    fontSize: 14,
+    color: 'white',
+    fontWeight: '600',
+    fontSize: 16,
+  },
+  joinedButtonText: {
+    color: '#333',
   },
 });
