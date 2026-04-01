@@ -4,6 +4,8 @@ export default function ProfileLayout() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
+      <Stack.Screen name="connections" />
+      <Stack.Screen name="notifications" />
       <Stack.Screen name="edit" />
     </Stack>
   );

@@ -4,6 +4,8 @@ export type User = {
   name: string;
   avatarUrl?: string;
   bio?: string;
+  profession?: string;
+  age?: number;
   interests?: string[];
   createdAt?: string;
 };
