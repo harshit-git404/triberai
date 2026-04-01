@@ -154,7 +154,7 @@ export default function AiScreen() {
             ) : null}
 
             {loading ? (
-              <Text style={styles.loadingText}>Loading...</Text>
+              <Text style={styles.loadingText}>AI is thinking...</Text>
             ) : null}
 
             <View style={styles.inputRow}>
@@ -279,8 +279,8 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     paddingHorizontal: 12,
-    paddingTop: 4,
-    color: '#666',
+    marginBottom: 6,
+    color: '#64748b',
     fontSize: 12,
   },
   inputRow: {

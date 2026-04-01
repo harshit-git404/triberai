@@ -1,7 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -100,8 +107,8 @@ export default function EventsScreen() {
         </View>
 
         {isLoading ? (
-          <View style={styles.contentCard}>
-            <Text style={styles.contentText}>Loading events...</Text>
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color="#2563eb" />
           </View>
         ) : events.length === 0 ? (
           <View style={styles.emptyState}>
@@ -196,19 +203,16 @@ const styles = StyleSheet.create({
   inactiveTabText: {
     color: '#444',
   },
-  contentCard: {
-    marginHorizontal: 16,
-    padding: 16,
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   emptyState: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 30,
-  },
-  contentText: {
-    fontSize: 16,
-    textAlign: 'center',
   },
   emptyTitle: {
     fontSize: 16,

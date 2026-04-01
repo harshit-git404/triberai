@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -16,7 +16,7 @@ type MenuItem = {
 };
 
 export default function ProfileScreen() {
-  const { user } = useAuthState();
+  const { isLoading, user } = useAuthState();
 
   const menuItems: MenuItem[] = [
     {
@@ -53,60 +53,68 @@ export default function ProfileScreen() {
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
       <View style={styles.container}>
-        <View style={styles.header}>
-          <Text style={styles.headerTitle}>Profile</Text>
-        </View>
-
-        <View style={styles.profileCard}>
-          <View style={styles.avatarWrap}>
-            <View style={styles.avatar}>
-              <Ionicons name="person-outline" size={36} color="#555" />
-            </View>
-
-            <View style={styles.cameraBadge}>
-              <Ionicons name="camera-outline" size={14} color="#555" />
-            </View>
+        {isLoading ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color="#2563eb" />
           </View>
+        ) : (
+          <>
+            <View style={styles.header}>
+              <Text style={styles.headerTitle}>Profile</Text>
+            </View>
 
-          <Text style={styles.name}>{user?.name ?? 'Unknown User'}</Text>
-          <Text style={styles.email}>{user?.email ?? 'No email'}</Text>
-        </View>
-
-        <View style={styles.menuCard}>
-          {menuItems.map((item, index) => {
-            const isLast = index === menuItems.length - 1;
-            const itemColor = item.color ?? '#111';
-
-            return (
-              <Pressable
-                key={item.label}
-                onPress={item.onPress}
-                style={[
-                  styles.menuRow,
-                  isLast ? styles.lastMenuRow : null,
-                ]}
-              >
-                <View style={styles.menuLeft}>
-                  <Ionicons name={item.icon} size={20} color={itemColor} />
-                  <Text
-                    style={[
-                      styles.menuText,
-                      item.color ? styles.logoutText : null,
-                    ]}
-                  >
-                    {item.label}
-                  </Text>
+            <View style={styles.profileCard}>
+              <View style={styles.avatarWrap}>
+                <View style={styles.avatar}>
+                  <Ionicons name="person-outline" size={36} color="#555" />
                 </View>
 
-                <Ionicons
-                  name="chevron-forward-outline"
-                  size={18}
-                  color={item.color ?? '#999'}
-                />
-              </Pressable>
-            );
-          })}
-        </View>
+                <View style={styles.cameraBadge}>
+                  <Ionicons name="camera-outline" size={14} color="#555" />
+                </View>
+              </View>
+
+              <Text style={styles.name}>{user?.name ?? 'Unknown User'}</Text>
+              <Text style={styles.email}>{user?.email ?? 'No email'}</Text>
+            </View>
+
+            <View style={styles.menuCard}>
+              {menuItems.map((item, index) => {
+                const isLast = index === menuItems.length - 1;
+                const itemColor = item.color ?? '#111';
+
+                return (
+                  <Pressable
+                    key={item.label}
+                    onPress={item.onPress}
+                    style={[
+                      styles.menuRow,
+                      isLast ? styles.lastMenuRow : null,
+                    ]}
+                  >
+                    <View style={styles.menuLeft}>
+                      <Ionicons name={item.icon} size={20} color={itemColor} />
+                      <Text
+                        style={[
+                          styles.menuText,
+                          item.color ? styles.logoutText : null,
+                        ]}
+                      >
+                        {item.label}
+                      </Text>
+                    </View>
+
+                    <Ionicons
+                      name="chevron-forward-outline"
+                      size={18}
+                      color={item.color ?? '#999'}
+                    />
+                  </Pressable>
+                );
+              })}
+            </View>
+          </>
+        )}
       </View>
     </SafeAreaView>
   );
@@ -120,6 +128,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
+  },
+  loadingContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   header: {
     paddingHorizontal: 20,
