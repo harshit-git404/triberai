@@ -1,0 +1,132 @@
+import { Controller, useForm } from 'react-hook-form';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { updateProfile } from '../../../features/profile/api/profile.api';
+import { authStore, useAuthState } from '../../../features/auth/store/auth.store';
+
+type EditProfileFormValues = {
+  name: string;
+  bio: string;
+  interests: string;
+};
+
+export default function EditProfileScreen() {
+  const { user } = useAuthState();
+
+  const { control, handleSubmit } = useForm<EditProfileFormValues>({
+    defaultValues: {
+      name: user?.name ?? '',
+      bio: user?.bio ?? '',
+      interests: user?.interests?.join(', ') ?? '',
+    },
+  });
+
+  const onSave = handleSubmit(async (values) => {
+    if (!user) {
+      return;
+    }
+
+    const updatedUser = await updateProfile(user.id, {
+      name: values.name,
+      bio: values.bio,
+      interests: values.interests,
+    });
+
+    console.log('Profile updated', updatedUser);
+    authStore.updateUser(updatedUser);
+    router.back();
+  });
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Edit Profile</Text>
+
+      <Controller
+        control={control}
+        name="name"
+        render={({ field: { onBlur, onChange, value } }) => (
+          <TextInput
+            onBlur={onBlur}
+            onChangeText={onChange}
+            placeholder="Name"
+            style={styles.input}
+            value={value}
+          />
+        )}
+      />
+
+      <Controller
+        control={control}
+        name="bio"
+        render={({ field: { onBlur, onChange, value } }) => (
+          <TextInput
+            multiline
+            onBlur={onBlur}
+            onChangeText={onChange}
+            placeholder="Bio"
+            style={[styles.input, styles.multilineInput]}
+            textAlignVertical="top"
+            value={value}
+          />
+        )}
+      />
+
+      <Controller
+        control={control}
+        name="interests"
+        render={({ field: { onBlur, onChange, value } }) => (
+          <TextInput
+            onBlur={onBlur}
+            onChangeText={onChange}
+            placeholder="Interests (comma separated)"
+            style={styles.input}
+            value={value}
+          />
+        )}
+      />
+
+      <Pressable onPress={onSave} style={styles.button}>
+        <Text>Save</Text>
+      </Pressable>
+
+      <Pressable
+        onPress={() => {
+          router.back();
+        }}
+        style={styles.button}
+      >
+        <Text>Cancel</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 24,
+    gap: 12,
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: '600',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    padding: 12,
+    borderRadius: 8,
+  },
+  multilineInput: {
+    minHeight: 120,
+  },
+  button: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    padding: 12,
+    alignItems: 'center',
+  },
+});

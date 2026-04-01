@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
 
 import { authStore, useAuthState } from '../../../features/auth/store/auth.store';
 
@@ -44,7 +45,12 @@ export default function ProfileScreen() {
           )}
         </View>
 
-        <Pressable style={styles.button}>
+        <Pressable
+          onPress={() => {
+            router.push('/(app)/profile/edit');
+          }}
+          style={styles.button}
+        >
           <Text>Edit Profile</Text>
         </Pressable>
 

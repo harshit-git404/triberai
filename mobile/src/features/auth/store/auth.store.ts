@@ -41,6 +41,19 @@ class AuthStore {
     this.listeners.forEach((listener) => listener());
   }
 
+  updateUser(userData: Partial<User>) {
+    if (!this.state.user) {
+      return;
+    }
+
+    this.setState({
+      user: {
+        ...this.state.user,
+        ...userData,
+      },
+    });
+  }
+
   async login(email: string, password: string): Promise<User> {
     this.setState({ isLoading: true });
 
