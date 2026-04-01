@@ -1,6 +1,6 @@
 import { Controller, useForm } from 'react-hook-form';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
-import { Link, router } from 'expo-router';
+import { Link } from 'expo-router';
 
 import { register } from '../../features/auth/api/auth.api';
 import { authStore } from '../../features/auth/store/auth.store';
@@ -24,7 +24,6 @@ export default function RegisterScreen() {
     try {
       await register(values);
       await authStore.login(values.email, values.password);
-      router.replace('/(app)');
     } catch (error) {
       console.log('register failed', error);
     }
