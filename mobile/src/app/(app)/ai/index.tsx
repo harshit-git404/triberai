@@ -12,6 +12,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { sendMessageToAI } from '@/features/ai/api/ai.api';
+
 type Message = {
   id: string;
   text: string;
@@ -20,35 +22,53 @@ type Message = {
 
 export default function AiScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
-  const [messageText, setMessageText] = useState('');
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  function handleSend() {
-    const trimmedMessage = messageText.trim();
-
-    if (!trimmedMessage) {
+  const handleSend = async () => {
+    if (!input.trim()) {
       return;
     }
 
-    const userMessage: Message = {
-      id: `${Date.now()}`,
-      text: trimmedMessage,
+    const userMessage = {
+      id: Date.now().toString(),
+      text: input,
       fromUser: true,
     };
 
-    setMessages((currentMessages) => [...currentMessages, userMessage]);
-    setMessageText('');
+    setMessages((prev) => [...prev, userMessage]);
 
-    setTimeout(() => {
-      setMessages((currentMessages) => [
-        ...currentMessages,
+    const textToSend = input;
+
+    setInput('');
+
+    try {
+      setLoading(true);
+
+      const response = await sendMessageToAI(textToSend);
+
+      const aiMessage = {
+        id: (Date.now() + 1).toString(),
+        text: response?.message || 'No response',
+        fromUser: false,
+      };
+
+      setMessages((prev) => [...prev, aiMessage]);
+    } catch (error) {
+      console.log('AI send error', error);
+
+      setMessages((prev) => [
+        ...prev,
         {
-          id: `${Date.now()}-ai`,
-          text: 'That sounds interesting. Tell me more.',
+          id: (Date.now() + 2).toString(),
+          text: 'Something went wrong. Try again.',
           fromUser: false,
         },
       ]);
-    }, 500);
-  }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -101,15 +121,20 @@ export default function AiScreen() {
           />
         )}
 
+        {loading ? (
+          <Text style={styles.loadingText}>Loading...</Text>
+        ) : null}
+
         <View style={styles.inputRow}>
           <TextInput
-            onChangeText={setMessageText}
+            onChangeText={setInput}
             placeholder="Ask the AI agent"
             style={styles.input}
-            value={messageText}
+            value={input}
           />
 
           <Pressable
+            disabled={loading}
             onPress={handleSend}
             style={styles.sendButton}
           >
@@ -189,6 +214,12 @@ const styles = StyleSheet.create({
   },
   userBubbleText: {
     color: 'white',
+  },
+  loadingText: {
+    paddingHorizontal: 12,
+    paddingTop: 4,
+    color: '#666',
+    fontSize: 12,
   },
   inputRow: {
     flexDirection: 'row',
