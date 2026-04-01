@@ -105,15 +105,8 @@ export default function EventsScreen() {
           </View>
         ) : events.length === 0 ? (
           <View style={styles.emptyState}>
-            <Ionicons
-              name="calendar-clear-outline"
-              size={42}
-              color="#bbb"
-            />
-            <Text style={styles.emptyTitle}>No suggested events</Text>
-            <Text style={styles.emptySubtitle}>
-              Check back later for new events!
-            </Text>
+            <Text style={styles.emptyTitle}>No events yet</Text>
+            <Text style={styles.emptySubtitle}>Create one to get started</Text>
           </View>
         ) : (
           <ScrollView contentContainerStyle={styles.listContent}>
@@ -208,10 +201,10 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   emptyState: {
+    flex: 1,
+    justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 80,
-    gap: 6,
-    paddingHorizontal: 24,
+    padding: 30,
   },
   contentText: {
     fontSize: 16,
@@ -219,12 +212,13 @@ const styles = StyleSheet.create({
   },
   emptyTitle: {
     fontSize: 16,
-    fontWeight: '500',
+    fontWeight: '600',
+    marginBottom: 6,
     textAlign: 'center',
   },
   emptySubtitle: {
     fontSize: 14,
     textAlign: 'center',
-    color: '#777',
+    color: '#64748b',
   },
 });

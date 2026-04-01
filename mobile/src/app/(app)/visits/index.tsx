@@ -14,7 +14,7 @@ export default function VisitsScreen() {
           <Ionicons name="location-outline" size={42} color="#1d4ed8" />
           <Text style={styles.emptyTitle}>No visits yet</Text>
           <Text style={styles.emptySubtitle}>
-            People you meet will appear here.
+            Nearby activity will appear here
           </Text>
         </View>
 
@@ -47,15 +47,20 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   emptyState: {
-    marginTop: 100,
+    flex: 1,
+    justifyContent: 'center',
     alignItems: 'center',
-    gap: 6,
+    padding: 30,
   },
   emptyTitle: {
     fontSize: 16,
     fontWeight: '600',
+    marginBottom: 6,
+    textAlign: 'center',
   },
   emptySubtitle: {
-    color: '#666',
+    fontSize: 14,
+    color: '#64748b',
+    textAlign: 'center',
   },
 });

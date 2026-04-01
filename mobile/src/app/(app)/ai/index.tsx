@@ -102,9 +102,9 @@ export default function AiScreen() {
             {messages.length === 0 ? (
               <View style={styles.emptyState}>
                 <Ionicons name="sparkles-outline" size={40} color="#1d4ed8" />
-                <Text style={styles.emptyTitle}>Ask me anything</Text>
+                <Text style={styles.emptyTitle}>Ask AI anything</Text>
                 <Text style={styles.emptySubtitle}>
-                  I can help you discover events, plan meetups, and more.
+                  Get suggestions, ideas, or help planning events
                 </Text>
               </View>
             ) : (
@@ -209,15 +209,16 @@ const styles = StyleSheet.create({
   emptyState: {
     alignItems: 'center',
     marginTop: 80,
-    gap: 6,
     paddingHorizontal: 24,
   },
   emptyTitle: {
     fontSize: 16,
-    fontWeight: '500',
+    fontWeight: '600',
+    marginBottom: 6,
+    textAlign: 'center',
   },
   emptySubtitle: {
-    color: '#666',
+    color: '#64748b',
     textAlign: 'center',
     fontSize: 14,
   },

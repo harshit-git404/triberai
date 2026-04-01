@@ -32,28 +32,37 @@ export default function ChatScreen() {
           <Text style={styles.title}>Chat</Text>
         </View>
 
-        <View>
-          {chats.map((chat) => (
-            <Pressable
-              key={chat.id}
-              onPress={() => {
-                router.push(`/chat/${chat.id}` as Href);
-              }}
-              style={styles.chatRow}
-            >
-              <View style={styles.avatar}>
-                <Ionicons name="person-outline" size={20} color="#555" />
-              </View>
+        {chats.length === 0 ? (
+          <View style={styles.emptyState}>
+            <Text style={styles.emptyTitle}>No conversations yet</Text>
+            <Text style={styles.emptySubtitle}>
+              Start chatting to connect with people
+            </Text>
+          </View>
+        ) : (
+          <View>
+            {chats.map((chat) => (
+              <Pressable
+                key={chat.id}
+                onPress={() => {
+                  router.push(`/chat/${chat.id}` as Href);
+                }}
+                style={styles.chatRow}
+              >
+                <View style={styles.avatar}>
+                  <Ionicons name="person-outline" size={20} color="#555" />
+                </View>
 
-              <View style={styles.textArea}>
-                <Text style={styles.chatName}>{chat.name}</Text>
-                <Text style={styles.lastMessage}>{chat.lastMessage}</Text>
-              </View>
+                <View style={styles.textArea}>
+                  <Text style={styles.chatName}>{chat.name}</Text>
+                  <Text style={styles.lastMessage}>{chat.lastMessage}</Text>
+                </View>
 
-              <Text style={styles.time}>{chat.time}</Text>
-            </Pressable>
-          ))}
-        </View>
+                <Text style={styles.time}>{chat.time}</Text>
+              </Pressable>
+            ))}
+          </View>
+        )}
       </View>
     </SafeAreaView>
   );
@@ -76,6 +85,23 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 22,
     fontWeight: '600',
+  },
+  emptyState: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 30,
+  },
+  emptyTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    marginBottom: 6,
+    textAlign: 'center',
+  },
+  emptySubtitle: {
+    fontSize: 14,
+    color: '#64748b',
+    textAlign: 'center',
   },
   chatRow: {
     flexDirection: 'row',
