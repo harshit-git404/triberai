@@ -24,7 +24,7 @@ export default function RegisterScreen() {
     try {
       await register(values);
       await authStore.login(values.email, values.password);
-      router.replace('/(app)/index');
+      router.replace('/(app)');
     } catch (error) {
       console.log('register failed', error);
     }

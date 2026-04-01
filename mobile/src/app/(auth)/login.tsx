@@ -20,7 +20,7 @@ export default function LoginScreen() {
   const onSubmit = handleSubmit(async (values) => {
     try {
       await authStore.login(values.email, values.password);
-      router.replace('/(app)/index');
+      router.replace('/(app)');
     } catch (error) {
       console.log('login failed', error);
     }

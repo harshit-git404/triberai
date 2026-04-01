@@ -27,7 +27,7 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       {authState.isLoading ? null : authState.isAuthenticated ? (
         inAuthGroup ? (
-          <Redirect href="/(app)/index" />
+          <Redirect href="/(app)" />
         ) : (
           <Slot />
         )
