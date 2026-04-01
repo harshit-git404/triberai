@@ -1,20 +1,61 @@
+import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function VisitsScreen() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>Visits screen</Text>
-    </View>
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <Text style={styles.title}>Visits</Text>
+        </View>
+
+        <View style={styles.emptyState}>
+          <Ionicons name="location-outline" size={42} color="#1d4ed8" />
+          <Text style={styles.emptyTitle}>No visits yet</Text>
+          <Text style={styles.emptySubtitle}>
+            People you meet will appear here.
+          </Text>
+        </View>
+
+        {/* future:
+        list of nearby users
+        cards showing profile preview
+        distance indicator
+        */}
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: 'white',
+  },
   container: {
     flex: 1,
-    justifyContent: 'center',
-    padding: 24,
+    backgroundColor: 'white',
   },
-  text: {
-    fontSize: 18,
+  header: {
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 8,
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: '600',
+  },
+  emptyState: {
+    marginTop: 100,
+    alignItems: 'center',
+    gap: 6,
+  },
+  emptyTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  emptySubtitle: {
+    color: '#666',
   },
 });
