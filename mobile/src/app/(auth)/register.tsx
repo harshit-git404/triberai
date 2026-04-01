@@ -1,5 +1,5 @@
 import { Controller, useForm } from 'react-hook-form';
-import { Button, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Link, router } from 'expo-router';
 
 import { register } from '../../features/auth/api/auth.api';
@@ -31,8 +31,8 @@ export default function RegisterScreen() {
   });
 
   return (
-    <View style={{ flex: 1, justifyContent: 'center', padding: 16, gap: 12 }}>
-      <Text>Register</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>Register</Text>
 
       <Controller
         control={control}
@@ -42,7 +42,7 @@ export default function RegisterScreen() {
             onBlur={onBlur}
             onChangeText={onChange}
             placeholder="Name"
-            style={{ borderWidth: 1, padding: 12 }}
+            style={styles.input}
             value={value}
           />
         )}
@@ -58,7 +58,7 @@ export default function RegisterScreen() {
             onBlur={onBlur}
             onChangeText={onChange}
             placeholder="Email"
-            style={{ borderWidth: 1, padding: 12 }}
+            style={styles.input}
             value={value}
           />
         )}
@@ -73,15 +73,48 @@ export default function RegisterScreen() {
             onChangeText={onChange}
             placeholder="Password"
             secureTextEntry
-            style={{ borderWidth: 1, padding: 12 }}
+            style={styles.input}
             value={value}
           />
         )}
       />
 
-      <Button onPress={onSubmit} title="Register" />
+      <Pressable onPress={onSubmit} style={styles.button}>
+        <Text>Register</Text>
+      </Pressable>
 
-      <Link href="/(auth)/login">Go to login</Link>
+      <Link href="/(auth)/login" style={styles.link}>
+        Go to login
+      </Link>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 24,
+    gap: 12,
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: '600',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    padding: 12,
+    borderRadius: 8,
+  },
+  button: {
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  link: {
+    fontSize: 16,
+  },
+});

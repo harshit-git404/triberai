@@ -1,5 +1,5 @@
 import { Controller, useForm } from 'react-hook-form';
-import { Button, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Link, router } from 'expo-router';
 
 import { authStore } from '../../features/auth/store/auth.store';
@@ -27,8 +27,8 @@ export default function LoginScreen() {
   });
 
   return (
-    <View style={{ flex: 1, justifyContent: 'center', padding: 16, gap: 12 }}>
-      <Text>Login</Text>
+    <View style={styles.container}>
+      <Text style={styles.title}>Login</Text>
 
       <Controller
         control={control}
@@ -40,7 +40,7 @@ export default function LoginScreen() {
             onBlur={onBlur}
             onChangeText={onChange}
             placeholder="Email"
-            style={{ borderWidth: 1, padding: 12 }}
+            style={styles.input}
             value={value}
           />
         )}
@@ -55,15 +55,48 @@ export default function LoginScreen() {
             onChangeText={onChange}
             placeholder="Password"
             secureTextEntry
-            style={{ borderWidth: 1, padding: 12 }}
+            style={styles.input}
             value={value}
           />
         )}
       />
 
-      <Button onPress={onSubmit} title="Login" />
+      <Pressable onPress={onSubmit} style={styles.button}>
+        <Text>Login</Text>
+      </Pressable>
 
-      <Link href="/(auth)/register">Go to register</Link>
+      <Link href="/(auth)/register" style={styles.link}>
+        Go to register
+      </Link>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 24,
+    gap: 12,
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: '600',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    padding: 12,
+    borderRadius: 8,
+  },
+  button: {
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    borderRadius: 8,
+    alignItems: 'center',
+  },
+  link: {
+    fontSize: 16,
+  },
+});
