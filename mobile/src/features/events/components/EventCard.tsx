@@ -1,3 +1,4 @@
+import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -67,7 +68,12 @@ export function EventCard({
   }
 
   return (
-    <View style={styles.card}>
+    <Pressable
+      onPress={() => {
+        router.push(`/events/${event.id}` as Href);
+      }}
+      style={styles.card}
+    >
       {event.imageUrl ? (
         <Image source={{ uri: event.imageUrl }} style={styles.image} />
       ) : null}
@@ -91,17 +97,14 @@ export function EventCard({
           onPress={() => {
             void handleJoin();
           }}
-          style={[
-            styles.joinButton,
-            isJoined ? styles.joinedButton : null,
-          ]}
+          style={[styles.joinButton, isJoined ? styles.joinedButton : null]}
         >
           <Text style={styles.joinButtonText}>
             {isJoined ? 'Joined ✓' : isJoining ? 'Joining...' : 'Join'}
           </Text>
         </Pressable>
       </View>
-    </View>
+    </Pressable>
   );
 }
 

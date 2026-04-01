@@ -50,3 +50,8 @@ export async function getEvents(): Promise<EventResponse[]> {
   const response = await apiClient.get<EventResponse[]>('/events');
   return response.data;
 }
+
+export async function getEventById(id: string): Promise<EventResponse> {
+  const response = await apiClient.get<EventResponse>(`/events/${id}`);
+  return response.data;
+}
