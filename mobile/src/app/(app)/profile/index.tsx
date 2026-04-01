@@ -1,6 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
@@ -17,6 +24,7 @@ type MenuItem = {
 
 export default function ProfileScreen() {
   const { isLoading, user } = useAuthState();
+  const userInitial = user?.name?.trim().charAt(0).toUpperCase() || '?';
 
   const menuItems: MenuItem[] = [
     {
@@ -64,13 +72,19 @@ export default function ProfileScreen() {
             </View>
 
             <View style={styles.profileCard}>
-              <View style={styles.avatarWrap}>
-                <View style={styles.avatar}>
-                  <Ionicons name="person-outline" size={36} color="#555" />
-                </View>
+              <View style={styles.avatarContainer}>
+                <View style={styles.avatarWrap}>
+                  <View style={styles.avatar}>
+                    {user?.avatarUrl ? (
+                      <Image source={{ uri: user.avatarUrl }} style={styles.avatarImage} />
+                    ) : (
+                      <Text style={styles.avatarInitial}>{userInitial}</Text>
+                    )}
+                  </View>
 
-                <View style={styles.cameraBadge}>
-                  <Ionicons name="camera-outline" size={14} color="#555" />
+                  <View style={styles.cameraBadge}>
+                    <Ionicons name="camera-outline" size={16} color="#2563eb" />
+                  </View>
                 </View>
               </View>
 
@@ -159,29 +173,43 @@ const styles = StyleSheet.create({
       height: 2,
     },
   },
+  avatarContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 8,
+    marginBottom: 10,
+  },
   avatarWrap: {
     position: 'relative',
   },
   avatar: {
-    width: 80,
-    height: 80,
+    width: 84,
+    height: 84,
     borderRadius: 999,
-    backgroundColor: '#e5e7eb',
+    backgroundColor: '#e2e8f0',
     alignItems: 'center',
     justifyContent: 'center',
+    overflow: 'hidden',
+  },
+  avatarImage: {
+    width: '100%',
+    height: '100%',
+  },
+  avatarInitial: {
+    fontSize: 26,
+    fontWeight: '600',
+    color: '#475569',
   },
   cameraBadge: {
     position: 'absolute',
-    right: -2,
-    bottom: -2,
-    width: 24,
-    height: 24,
+    right: 0,
+    bottom: 0,
     borderRadius: 999,
     backgroundColor: 'white',
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 1,
-    borderColor: '#e5e7eb',
+    padding: 6,
+    elevation: 2,
   },
   name: {
     fontSize: 20,
