@@ -20,6 +20,14 @@ type Message = {
   fromUser: boolean;
 };
 
+const suggestions = [
+  'Suggest weekend plans',
+  'Find tech meetups',
+  'Fun group activities',
+  'Networking ideas',
+  'Things to do nearby',
+];
+
 export default function AiScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
@@ -34,20 +42,20 @@ export default function AiScreen() {
     scrollRef.current?.scrollToEnd({ animated: true });
   }, [messages]);
 
-  const handleSend = async () => {
-    if (!input.trim()) {
+  const handleSend = async (presetMessage?: string) => {
+    const textToSend = (presetMessage ?? input).trim();
+
+    if (!textToSend) {
       return;
     }
 
     const userMessage = {
       id: Date.now().toString(),
-      text: input,
+      text: textToSend,
       fromUser: true,
     };
 
     setMessages((prev) => [...prev, userMessage]);
-
-    const textToSend = input;
 
     setInput('');
 
@@ -128,6 +136,23 @@ export default function AiScreen() {
               </View>
             )}
 
+            {messages.length === 0 ? (
+              <View style={styles.suggestionsContainer}>
+                {suggestions.map((suggestion) => (
+                  <Pressable
+                    key={suggestion}
+                    disabled={loading}
+                    onPress={() => {
+                      void handleSend(suggestion);
+                    }}
+                    style={styles.suggestionChip}
+                  >
+                    <Text style={styles.suggestionText}>{suggestion}</Text>
+                  </Pressable>
+                ))}
+              </View>
+            ) : null}
+
             {loading ? (
               <Text style={styles.loadingText}>Loading...</Text>
             ) : null}
@@ -142,7 +167,9 @@ export default function AiScreen() {
 
               <Pressable
                 disabled={loading}
-                onPress={handleSend}
+                onPress={() => {
+                  void handleSend();
+                }}
                 style={styles.sendButton}
               >
                 <Ionicons name="send" size={16} color="white" />
@@ -193,6 +220,23 @@ const styles = StyleSheet.create({
     color: '#666',
     textAlign: 'center',
     fontSize: 14,
+  },
+  suggestionsContainer: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 10,
+    paddingHorizontal: 14,
+  },
+  suggestionChip: {
+    backgroundColor: '#eef2ff',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 999,
+  },
+  suggestionText: {
+    fontSize: 13,
+    color: '#3730a3',
   },
   messagesContainer: {
     flex: 1,
