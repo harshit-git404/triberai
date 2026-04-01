@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -19,7 +20,12 @@ export default function EventsScreen() {
       <View style={styles.headerRow}>
         <Text style={styles.title}>Events</Text>
 
-        <Pressable style={styles.iconButton}>
+        <Pressable
+          onPress={() => {
+            router.push('/(app)/events/create');
+          }}
+          style={styles.iconButton}
+        >
           <Text style={styles.iconButtonText}>+</Text>
         </Pressable>
       </View>
