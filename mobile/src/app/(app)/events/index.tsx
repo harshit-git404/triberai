@@ -54,7 +54,7 @@ export default function EventsScreen() {
   }, [fetchEvents, markJoined]);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
       <View style={styles.container}>
         <View style={styles.headerRow}>
           <View style={styles.headerLeft}>

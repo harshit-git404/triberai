@@ -71,77 +71,81 @@ export default function AiScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'android' ? 'height' : 'padding'}
-        style={styles.keyboardContainer}
-      >
-        <View style={styles.header}>
-          <Text style={styles.title}>AI Agent</Text>
-        </View>
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
+      <View style={styles.container}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'android' ? 'height' : 'padding'}
+          style={styles.keyboardContainer}
+        >
+          <View style={styles.content}>
+            <View style={styles.header}>
+              <Text style={styles.title}>AI Agent</Text>
+            </View>
 
-        {messages.length === 0 ? (
-          <View style={styles.emptyState}>
-            <Ionicons name="sparkles-outline" size={40} color="#1d4ed8" />
-            <Text style={styles.emptyTitle}>Ask me anything</Text>
-            <Text style={styles.emptySubtitle}>
-              I can help you discover events, plan meetups, and more.
-            </Text>
-          </View>
-        ) : (
-          <FlatList
-            contentContainerStyle={styles.messagesList}
-            data={messages}
-            keyExtractor={(item) => item.id}
-            renderItem={({ item }) => (
-              <View
-                style={[
-                  styles.messageRow,
-                  item.fromUser ? styles.messageRowUser : styles.messageRowAi,
-                ]}
-              >
-                <View
-                  style={[
-                    styles.messageBubble,
-                    item.fromUser ? styles.userBubble : styles.aiBubble,
-                  ]}
-                >
-                  <Text
+            {messages.length === 0 ? (
+              <View style={styles.emptyState}>
+                <Ionicons name="sparkles-outline" size={40} color="#1d4ed8" />
+                <Text style={styles.emptyTitle}>Ask me anything</Text>
+                <Text style={styles.emptySubtitle}>
+                  I can help you discover events, plan meetups, and more.
+                </Text>
+              </View>
+            ) : (
+              <FlatList
+                contentContainerStyle={styles.messagesList}
+                data={messages}
+                keyExtractor={(item) => item.id}
+                renderItem={({ item }) => (
+                  <View
                     style={[
-                      styles.messageText,
-                      item.fromUser ? styles.userBubbleText : null,
+                      styles.messageRow,
+                      item.fromUser ? styles.messageRowUser : styles.messageRowAi,
                     ]}
                   >
-                    {item.text}
-                  </Text>
-                </View>
-              </View>
+                    <View
+                      style={[
+                        styles.messageBubble,
+                        item.fromUser ? styles.userBubble : styles.aiBubble,
+                      ]}
+                    >
+                      <Text
+                        style={[
+                          styles.messageText,
+                          item.fromUser ? styles.userBubbleText : null,
+                        ]}
+                      >
+                        {item.text}
+                      </Text>
+                    </View>
+                  </View>
+                )}
+                style={styles.messagesContainer}
+              />
             )}
-            style={styles.messagesContainer}
-          />
-        )}
 
-        {loading ? (
-          <Text style={styles.loadingText}>Loading...</Text>
-        ) : null}
+            {loading ? (
+              <Text style={styles.loadingText}>Loading...</Text>
+            ) : null}
 
-        <View style={styles.inputRow}>
-          <TextInput
-            onChangeText={setInput}
-            placeholder="Ask the AI agent"
-            style={styles.input}
-            value={input}
-          />
+            <View style={styles.inputRow}>
+              <TextInput
+                onChangeText={setInput}
+                placeholder="Ask the AI agent"
+                style={styles.input}
+                value={input}
+              />
 
-          <Pressable
-            disabled={loading}
-            onPress={handleSend}
-            style={styles.sendButton}
-          >
-            <Ionicons name="send" size={16} color="white" />
-          </Pressable>
-        </View>
-      </KeyboardAvoidingView>
+              <Pressable
+                disabled={loading}
+                onPress={handleSend}
+                style={styles.sendButton}
+              >
+                <Ionicons name="send" size={16} color="white" />
+              </Pressable>
+            </View>
+          </View>
+        </KeyboardAvoidingView>
+      </View>
     </SafeAreaView>
   );
 }
@@ -153,7 +157,13 @@ const styles = StyleSheet.create({
   },
   keyboardContainer: {
     flex: 1,
+  },
+  container: {
+    flex: 1,
     backgroundColor: 'white',
+  },
+  content: {
+    flex: 1,
   },
   header: {
     paddingHorizontal: 16,
@@ -184,7 +194,7 @@ const styles = StyleSheet.create({
   },
   messagesList: {
     paddingHorizontal: 16,
-    paddingBottom: 12,
+    paddingBottom: 120,
   },
   messageRow: {
     width: '100%',
@@ -225,6 +235,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     padding: 12,
+    paddingBottom: 24,
   },
   input: {
     flex: 1,
