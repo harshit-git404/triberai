@@ -45,11 +45,7 @@ function getShortDescription(description?: string | null) {
     return 'No description';
   }
 
-  if (description.length <= 100) {
-    return description;
-  }
-
-  return `${description.slice(0, 100)}...`;
+  return description;
 }
 
 export function EventCard({
@@ -87,9 +83,7 @@ export function EventCard({
         <Text style={styles.datetime}>{formatEventDateTime(event.startTime)}</Text>
 
         {event.attendees ? (
-          <Text style={styles.metaText}>
-            {event.attendees.length} attending
-          </Text>
+          <Text style={styles.metaText}>{event.attendees.length} attending</Text>
         ) : null}
 
         {event.locationName ? (
@@ -100,7 +94,9 @@ export function EventCard({
           <Text style={styles.metaText}>Hosted by {event.host.name}</Text>
         ) : null}
 
-        <Text style={styles.description}>{getShortDescription(event.description)}</Text>
+        <Text numberOfLines={2} style={styles.description}>
+          {getShortDescription(event.description)}
+        </Text>
 
         <Pressable
           disabled={isJoining || isJoined}
@@ -109,7 +105,7 @@ export function EventCard({
           }}
           style={[styles.joinButton, isJoined ? styles.joinedButton : null]}
         >
-          <Text style={styles.joinButtonText}>
+          <Text style={[styles.joinButtonText, isJoined ? styles.joinedButtonText : null]}>
             {isJoined ? 'Joined ✓' : isJoining ? 'Joining...' : 'Join'}
           </Text>
         </Pressable>
@@ -120,45 +116,58 @@ export function EventCard({
 
 const styles = StyleSheet.create({
   card: {
-    marginBottom: 16,
-    borderWidth: 1,
-    borderColor: '#e5e5e5',
-    borderRadius: 12,
-    overflow: 'hidden',
+    backgroundColor: 'white',
+    borderRadius: 18,
+    padding: 14,
+    marginBottom: 12,
+    elevation: 2,
   },
   image: {
     height: 160,
     width: '100%',
+    borderRadius: 14,
+    marginBottom: 12,
   },
   content: {
-    padding: 12,
-    gap: 6,
+    gap: 0,
   },
   title: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: '600',
+    color: '#111',
+    marginBottom: 4,
   },
   datetime: {
-    fontSize: 14,
+    fontSize: 13,
+    color: '#64748b',
+    marginBottom: 6,
   },
   metaText: {
-    fontSize: 13,
-    color: '#666',
+    fontSize: 14,
+    color: '#334155',
+    marginBottom: 8,
   },
   description: {
     fontSize: 14,
+    color: '#475569',
+    marginBottom: 10,
   },
   joinButton: {
-    alignSelf: 'flex-end',
+    alignSelf: 'flex-start',
     paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderWidth: 1,
-    borderRadius: 6,
+    paddingHorizontal: 14,
+    borderRadius: 999,
+    backgroundColor: '#2563eb',
   },
   joinedButton: {
-    backgroundColor: '#ddd',
+    backgroundColor: '#e2e8f0',
   },
   joinButtonText: {
-    fontSize: 14,
+    color: 'white',
+    fontSize: 13,
+    fontWeight: '500',
+  },
+  joinedButtonText: {
+    color: '#475569',
   },
 });

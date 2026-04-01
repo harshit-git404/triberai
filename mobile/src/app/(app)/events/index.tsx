@@ -181,6 +181,7 @@ const styles = StyleSheet.create({
   },
   listContent: {
     paddingHorizontal: 16,
+    paddingTop: 10,
     paddingBottom: 24,
   },
   tabButton: {
