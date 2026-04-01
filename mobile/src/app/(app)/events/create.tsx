@@ -1,8 +1,9 @@
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { Controller, useForm } from 'react-hook-form';
 import { router } from 'expo-router';
 import { useState } from 'react';
+import { Controller, useForm } from 'react-hook-form';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   createEvent,
@@ -57,161 +58,199 @@ export default function CreateEventScreen() {
   }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Create Event</Text>
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        <View style={styles.headerRow}>
+          <Pressable
+            onPress={() => {
+              router.back();
+            }}
+          >
+            <Text style={styles.backArrow}>←</Text>
+          </Pressable>
 
-      <Controller
-        control={control}
-        name="title"
-        rules={{ required: 'Title is required' }}
-        render={({ field: { onBlur, onChange, value }, fieldState: { error } }) => (
-          <View style={styles.fieldGroup}>
-            <TextInput
-              onBlur={onBlur}
-              onChangeText={onChange}
-              placeholder="Title"
-              style={styles.input}
-              value={value}
-            />
-            {error ? <Text style={styles.errorText}>{error.message}</Text> : null}
-          </View>
-        )}
-      />
+          <Text style={styles.title}>Create Event</Text>
+        </View>
 
-      <Controller
-        control={control}
-        name="description"
-        render={({ field: { onBlur, onChange, value } }) => (
-          <View style={styles.fieldGroup}>
-            <TextInput
-              multiline
-              onBlur={onBlur}
-              onChangeText={onChange}
-              placeholder="Description"
-              style={[styles.input, styles.multilineInput]}
-              textAlignVertical="top"
-              value={value}
-            />
-          </View>
-        )}
-      />
-
-      <Controller
-        control={control}
-        name="date"
-        rules={{ required: 'Date is required' }}
-        render={({ field: { onChange, value }, fieldState: { error } }) => (
-          <View style={styles.fieldGroup}>
-            <Pressable
-              onPress={() => {
-                setShowDatePicker(true);
-              }}
-              style={styles.input}
-            >
-              <Text style={value ? styles.inputText : styles.placeholderText}>
-                {formatDate(value)}
-              </Text>
-            </Pressable>
-            {error ? <Text style={styles.errorText}>{error.message}</Text> : null}
-            {showDatePicker ? (
-              <DateTimePicker
-                mode="date"
-                onChange={(_event, selectedDate) => {
-                  setShowDatePicker(false);
-                  if (selectedDate) {
-                    onChange(selectedDate);
-                  }
-                }}
-                value={value ?? new Date()}
+        <Controller
+          control={control}
+          name="title"
+          rules={{ required: 'Title is required' }}
+          render={({ field: { onBlur, onChange, value }, fieldState: { error } }) => (
+            <View style={styles.fieldGroup}>
+              <Text style={styles.label}>Title</Text>
+              <TextInput
+                onBlur={onBlur}
+                onChangeText={onChange}
+                placeholder="Title"
+                style={styles.input}
+                value={value}
               />
-            ) : null}
-          </View>
-        )}
-      />
+              {error ? <Text style={styles.errorText}>{error.message}</Text> : null}
+            </View>
+          )}
+        />
 
-      <Controller
-        control={control}
-        name="time"
-        rules={{ required: 'Time is required' }}
-        render={({ field: { onChange, value }, fieldState: { error } }) => (
-          <View style={styles.fieldGroup}>
-            <Pressable
-              onPress={() => {
-                setShowTimePicker(true);
-              }}
-              style={styles.input}
-            >
-              <Text style={value ? styles.inputText : styles.placeholderText}>
-                {formatTime(value)}
-              </Text>
-            </Pressable>
-            {error ? <Text style={styles.errorText}>{error.message}</Text> : null}
-            {showTimePicker ? (
-              <DateTimePicker
-                mode="time"
-                onChange={(_event, selectedDate) => {
-                  setShowTimePicker(false);
-                  if (selectedDate) {
-                    onChange(selectedDate);
-                  }
-                }}
-                value={value ?? new Date()}
+        <Controller
+          control={control}
+          name="description"
+          render={({ field: { onBlur, onChange, value } }) => (
+            <View style={styles.fieldGroup}>
+              <Text style={styles.label}>Description</Text>
+              <TextInput
+                multiline
+                onBlur={onBlur}
+                onChangeText={onChange}
+                placeholder="Description"
+                style={[styles.input, styles.multilineInput]}
+                value={value}
               />
-            ) : null}
-          </View>
-        )}
-      />
+            </View>
+          )}
+        />
 
-      <Controller
-        control={control}
-        name="location"
-        render={({ field: { onBlur, onChange, value } }) => (
-          <View style={styles.fieldGroup}>
-            <TextInput
-              onBlur={onBlur}
-              onChangeText={onChange}
-              placeholder="Location"
-              style={styles.input}
-              value={value}
-            />
-          </View>
-        )}
-      />
+        <View style={styles.dateTimeRow}>
+          <Controller
+            control={control}
+            name="date"
+            rules={{ required: 'Date is required' }}
+            render={({ field: { onChange, value }, fieldState: { error } }) => (
+              <View style={[styles.fieldGroup, styles.dateTimeField]}>
+                <Text style={styles.label}>Date</Text>
+                <Pressable
+                  onPress={() => {
+                    setShowDatePicker(true);
+                  }}
+                  style={styles.input}
+                >
+                  <Text style={value ? styles.inputText : styles.placeholderText}>
+                    {formatDate(value)}
+                  </Text>
+                </Pressable>
+                {error ? <Text style={styles.errorText}>{error.message}</Text> : null}
+                {showDatePicker ? (
+                  <DateTimePicker
+                    mode="date"
+                    onChange={(_event, selectedDate) => {
+                      setShowDatePicker(false);
+                      if (selectedDate) {
+                        onChange(selectedDate);
+                      }
+                    }}
+                    value={value ?? new Date()}
+                  />
+                ) : null}
+              </View>
+            )}
+          />
 
-      <Pressable onPress={handleSubmit(onSubmit)} style={styles.button}>
-        <Text>Create Event</Text>
-      </Pressable>
+          <Controller
+            control={control}
+            name="time"
+            rules={{ required: 'Time is required' }}
+            render={({ field: { onChange, value }, fieldState: { error } }) => (
+              <View style={[styles.fieldGroup, styles.dateTimeField]}>
+                <Text style={styles.label}>Time</Text>
+                <Pressable
+                  onPress={() => {
+                    setShowTimePicker(true);
+                  }}
+                  style={styles.input}
+                >
+                  <Text style={value ? styles.inputText : styles.placeholderText}>
+                    {formatTime(value)}
+                  </Text>
+                </Pressable>
+                {error ? <Text style={styles.errorText}>{error.message}</Text> : null}
+                {showTimePicker ? (
+                  <DateTimePicker
+                    mode="time"
+                    onChange={(_event, selectedDate) => {
+                      setShowTimePicker(false);
+                      if (selectedDate) {
+                        onChange(selectedDate);
+                      }
+                    }}
+                    value={value ?? new Date()}
+                  />
+                ) : null}
+              </View>
+            )}
+          />
+        </View>
 
-      <Pressable
-        onPress={() => {
-          router.back();
-        }}
-        style={styles.button}
-      >
-        <Text>Cancel</Text>
-      </Pressable>
-    </View>
+        <Controller
+          control={control}
+          name="location"
+          render={({ field: { onBlur, onChange, value } }) => (
+            <View style={styles.fieldGroup}>
+              <Text style={styles.label}>Location</Text>
+              <TextInput
+                onBlur={onBlur}
+                onChangeText={onChange}
+                placeholder="Location"
+                style={styles.input}
+                value={value}
+              />
+            </View>
+          )}
+        />
+
+        <Pressable onPress={handleSubmit(onSubmit)} style={styles.primaryButton}>
+          <Text style={styles.primaryButtonText}>+ Create Event</Text>
+        </Pressable>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: 'white',
+  },
   container: {
     flex: 1,
-    padding: 24,
+    paddingHorizontal: 16,
+    paddingBottom: 20,
+    backgroundColor: 'white',
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 12,
+    paddingHorizontal: 16,
+    marginBottom: 12,
+    marginHorizontal: -16,
+  },
+  backArrow: {
+    fontSize: 22,
   },
   title: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '600',
   },
   fieldGroup: {
     gap: 6,
+    marginBottom: 14,
+  },
+  label: {
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  dateTimeRow: {
+    flexDirection: 'row',
+    gap: 10,
+  },
+  dateTimeField: {
+    flex: 1,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ccc',
-    padding: 12,
-    borderRadius: 8,
+    borderColor: '#e5e7eb',
+    padding: 14,
+    borderRadius: 10,
+    backgroundColor: '#fafafa',
   },
   inputText: {
     fontSize: 16,
@@ -221,17 +260,23 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   multilineInput: {
-    minHeight: 120,
+    height: 90,
+    textAlignVertical: 'top',
   },
   errorText: {
     color: '#c62828',
     fontSize: 12,
   },
-  button: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    padding: 12,
+  primaryButton: {
+    marginTop: 12,
+    backgroundColor: '#1d4ed8',
+    paddingVertical: 14,
+    borderRadius: 12,
     alignItems: 'center',
+  },
+  primaryButtonText: {
+    color: 'white',
+    fontWeight: '600',
+    fontSize: 16,
   },
 });

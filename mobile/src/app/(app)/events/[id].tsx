@@ -1,6 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   getEventById,
@@ -86,65 +87,76 @@ export default function EventDetailScreen() {
 
   if (isLoading) {
     return (
-      <View style={styles.container}>
-        <Text>Loading...</Text>
-      </View>
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.container}>
+          <Text>Loading...</Text>
+        </View>
+      </SafeAreaView>
     );
   }
 
   if (!event) {
     return (
-      <View style={styles.container}>
-        <Text>Event not found</Text>
-      </View>
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.container}>
+          <Text>Event not found</Text>
+        </View>
+      </SafeAreaView>
     );
   }
 
   return (
-    <View style={styles.container}>
-      {event.imageUrl ? (
-        <Image source={{ uri: event.imageUrl }} style={styles.image} />
-      ) : (
-        <View style={styles.imagePlaceholder} />
-      )}
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        {event.imageUrl ? (
+          <Image source={{ uri: event.imageUrl }} style={styles.image} />
+        ) : (
+          <View style={styles.imagePlaceholder} />
+        )}
 
-      <Text style={styles.title}>{event.title}</Text>
-      <Text style={styles.datetime}>{formatEventDateTime(event.startTime)}</Text>
+        <Text style={styles.title}>{event.title}</Text>
+        <Text style={styles.datetime}>{formatEventDateTime(event.startTime)}</Text>
 
-      {event.attendees ? (
-        <Text style={styles.attendeesText}>
-          {event.attendees.length} attending
+        {event.attendees ? (
+          <Text style={styles.attendeesText}>
+            {event.attendees.length} attending
+          </Text>
+        ) : null}
+
+        {event.locationName ? (
+          <Text style={styles.location}>{event.locationName}</Text>
+        ) : null}
+
+        <Text style={styles.description}>
+          {event.description || 'No description'}
         </Text>
-      ) : null}
 
-      {event.locationName ? (
-        <Text style={styles.location}>{event.locationName}</Text>
-      ) : null}
-
-      <Text style={styles.description}>
-        {event.description || 'No description'}
-      </Text>
-
-      <Pressable
-        disabled={isJoining || isJoined}
-        onPress={() => {
-          void handleJoin();
-        }}
-        style={[styles.joinButton, isJoined ? styles.joinedButton : null]}
-      >
-        <Text style={styles.joinButtonText}>
-          {isJoined ? 'Joined ✓' : isJoining ? 'Joining...' : 'Join'}
-        </Text>
-      </Pressable>
-    </View>
+        <Pressable
+          disabled={isJoining || isJoined}
+          onPress={() => {
+            void handleJoin();
+          }}
+          style={[styles.joinButton, isJoined ? styles.joinedButton : null]}
+        >
+          <Text style={styles.joinButtonText}>
+            {isJoined ? 'Joined ✓' : isJoining ? 'Joining...' : 'Join'}
+          </Text>
+        </Pressable>
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: 'white',
+  },
   container: {
     flex: 1,
     padding: 16,
     gap: 12,
+    backgroundColor: 'white',
   },
   image: {
     height: 180,

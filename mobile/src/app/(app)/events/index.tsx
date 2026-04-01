@@ -1,6 +1,8 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   getEvents,
@@ -52,143 +54,176 @@ export default function EventsScreen() {
   }, [fetchEvents, markJoined]);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.headerRow}>
-        <Text style={styles.title}>Events</Text>
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        <View style={styles.headerRow}>
+          <View style={styles.headerLeft}>
+            <Ionicons name="calendar-outline" size={22} color="#111" />
+            <Text style={styles.title}>Events</Text>
+          </View>
 
-        <Pressable
-          onPress={() => {
-            router.push('/(app)/events/create');
-          }}
-          style={styles.iconButton}
-        >
-          <Text style={styles.iconButtonText}>+</Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.tabsRow}>
-        {tabs.map((tab) => (
           <Pressable
-            key={tab}
             onPress={() => {
-              setActiveTab(tab);
+              router.push('/events/create');
             }}
-            style={styles.tabButton}
+            style={styles.createButton}
           >
-            <Text
+            <View style={styles.createButtonContent}>
+              <Ionicons name="add" size={18} color="white" />
+              <Text style={styles.createButtonText}>Create</Text>
+            </View>
+          </Pressable>
+        </View>
+
+        <View style={styles.tabsRow}>
+          {tabs.map((tab) => (
+            <Pressable
+              key={tab}
+              onPress={() => {
+                setActiveTab(tab);
+              }}
               style={[
-                styles.tabText,
-                activeTab === tab ? styles.activeTabText : null,
+                styles.tabButton,
+                activeTab === tab ? styles.activeTabButton : null,
               ]}
             >
-              {tab}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
-
-      <Text style={styles.sectionTitle}>{activeTab} events</Text>
-
-      {isLoading ? (
-        <View style={styles.contentCard}>
-          <Text style={styles.contentText}>Loading events...</Text>
-        </View>
-      ) : events.length === 0 ? (
-        <View style={styles.emptyState}>
-          <Text style={styles.emptyTitle}>No events yet</Text>
-          <Text style={styles.emptySubtitle}>
-            Create one and invite people 🚀
-          </Text>
-        </View>
-      ) : (
-        <ScrollView contentContainerStyle={styles.listContent}>
-          {events.map((event) => (
-            <EventCard
-              key={event.id}
-              event={event}
-              isJoined={joinedEventIds.has(event.id)}
-              onJoinSuccess={handleJoinSuccess}
-            />
+              <Text
+                style={[
+                  styles.tabText,
+                  activeTab === tab ? styles.activeTabText : styles.inactiveTabText,
+                ]}
+              >
+                {tab}
+              </Text>
+            </Pressable>
           ))}
-        </ScrollView>
-      )}
-    </View>
+        </View>
+
+        {isLoading ? (
+          <View style={styles.contentCard}>
+            <Text style={styles.contentText}>Loading events...</Text>
+          </View>
+        ) : events.length === 0 ? (
+          <View style={styles.emptyState}>
+            <Ionicons
+              name="calendar-clear-outline"
+              size={42}
+              color="#bbb"
+            />
+            <Text style={styles.emptyTitle}>No suggested events</Text>
+            <Text style={styles.emptySubtitle}>
+              Check back later for new events!
+            </Text>
+          </View>
+        ) : (
+          <ScrollView contentContainerStyle={styles.listContent}>
+            {events.map((event) => (
+              <EventCard
+                key={event.id}
+                event={event}
+                isJoined={joinedEventIds.has(event.id)}
+                onJoinSuccess={handleJoinSuccess}
+              />
+            ))}
+          </ScrollView>
+        )}
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: 'white',
+  },
   container: {
     flex: 1,
-    padding: 24,
-    gap: 16,
+    backgroundColor: 'white',
   },
   headerRow: {
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingBottom: 8,
+  },
+  headerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   title: {
     fontSize: 22,
     fontWeight: '600',
   },
-  iconButton: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+  createButton: {
+    backgroundColor: '#1d4ed8',
     paddingHorizontal: 14,
     paddingVertical: 8,
+    borderRadius: 10,
   },
-  iconButtonText: {
-    fontSize: 20,
-    fontWeight: '600',
+  createButtonContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  createButtonText: {
+    color: 'white',
+    fontSize: 14,
+    fontWeight: '500',
   },
   tabsRow: {
     flexDirection: 'row',
-    gap: 12,
+    gap: 8,
+    paddingHorizontal: 16,
+    marginBottom: 10,
   },
   listContent: {
+    paddingHorizontal: 16,
     paddingBottom: 24,
   },
   tabButton: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    backgroundColor: '#eee',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
+  },
+  activeTabButton: {
+    backgroundColor: '#1d4ed8',
   },
   tabText: {
-    fontSize: 16,
-    fontWeight: '400',
+    fontSize: 14,
   },
   activeTabText: {
-    fontWeight: '700',
+    color: 'white',
+    fontWeight: '500',
   },
-  sectionTitle: {
-    fontSize: 16,
-    fontWeight: '600',
+  inactiveTabText: {
+    color: '#444',
   },
   contentCard: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
+    marginHorizontal: 16,
     padding: 16,
   },
   emptyState: {
-    flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
+    marginTop: 80,
     gap: 6,
+    paddingHorizontal: 24,
   },
   contentText: {
     fontSize: 16,
+    textAlign: 'center',
   },
   emptyTitle: {
     fontSize: 16,
+    fontWeight: '500',
     textAlign: 'center',
   },
   emptySubtitle: {
-    fontSize: 15,
+    fontSize: 14,
     textAlign: 'center',
-    color: '#666',
+    color: '#777',
   },
 });
