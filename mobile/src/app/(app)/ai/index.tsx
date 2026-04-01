@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
-  FlatList,
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -24,6 +24,15 @@ export default function AiScreen() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  const scrollRef = useRef<ScrollView | null>(null);
+
+  useEffect(() => {
+    if (messages.length === 0) {
+      return;
+    }
+
+    scrollRef.current?.scrollToEnd({ animated: true });
+  }, [messages]);
 
   const handleSend = async () => {
     if (!input.trim()) {
@@ -91,12 +100,14 @@ export default function AiScreen() {
                 </Text>
               </View>
             ) : (
-              <FlatList
+              <ScrollView
                 contentContainerStyle={styles.messagesList}
-                data={messages}
-                keyExtractor={(item) => item.id}
-                renderItem={({ item }) => (
+                ref={scrollRef}
+                style={styles.messagesContainer}
+              >
+                {messages.map((item) => (
                   <View
+                    key={item.id}
                     style={[
                       styles.messageRow,
                       item.fromUser ? styles.messageRowUser : styles.messageRowAi,
@@ -118,9 +129,8 @@ export default function AiScreen() {
                       </Text>
                     </View>
                   </View>
-                )}
-                style={styles.messagesContainer}
-              />
+                ))}
+              </ScrollView>
             )}
 
             {loading ? (
@@ -193,7 +203,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   messagesList: {
-    paddingHorizontal: 16,
+    padding: 16,
     paddingBottom: 120,
   },
   messageRow: {
