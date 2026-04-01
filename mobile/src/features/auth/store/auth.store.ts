@@ -8,6 +8,7 @@ import {
   clearApiClientAccessToken,
   setApiClientAccessToken,
 } from '../../../services/api/client';
+import { useSyncExternalStore } from 'react';
 import type { AuthState, User } from '../types';
 import { AUTH_STORAGE_KEYS } from '../types';
 
@@ -17,16 +18,27 @@ class AuthStore {
     isAuthenticated: false,
     isLoading: false,
   };
+  private listeners = new Set<() => void>();
 
   getState(): AuthState {
     return this.state;
   }
+
+  subscribe = (listener: () => void) => {
+    this.listeners.add(listener);
+
+    return () => {
+      this.listeners.delete(listener);
+    };
+  };
 
   private setState(partial: Partial<AuthState>) {
     this.state = {
       ...this.state,
       ...partial,
     };
+
+    this.listeners.forEach((listener) => listener());
   }
 
   async login(email: string, password: string): Promise<User> {
@@ -161,3 +173,11 @@ class AuthStore {
 }
 
 export const authStore = new AuthStore();
+
+export function useAuthState() {
+  return useSyncExternalStore(
+    authStore.subscribe,
+    () => authStore.getState(),
+    () => authStore.getState(),
+  );
+}
