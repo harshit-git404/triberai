@@ -13,6 +13,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { sendMessageToAI } from '@/features/ai/api/ai.api';
+import { buttonStyles } from '@/utils/buttonStyles';
 
 type Message = {
   id: string;
@@ -170,9 +171,9 @@ export default function AiScreen() {
                 onPress={() => {
                   void handleSend();
                 }}
-                style={styles.sendButton}
+                style={[buttonStyles.primaryButton, styles.sendButton]}
               >
-                <Ionicons name="send" size={16} color="white" />
+                <Text style={buttonStyles.primaryButtonText}>Send</Text>
               </Pressable>
             </View>
           </View>
@@ -297,9 +298,6 @@ const styles = StyleSheet.create({
     padding: 10,
   },
   sendButton: {
-    backgroundColor: '#1d4ed8',
-    paddingHorizontal: 14,
-    justifyContent: 'center',
-    borderRadius: 10,
+    minWidth: 84,
   },
 });

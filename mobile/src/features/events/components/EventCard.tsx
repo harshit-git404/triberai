@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { joinEvent } from '../api/join.api';
+import { buttonStyles } from '../../../utils/buttonStyles';
 
 type EventCardProps = {
   event: {
@@ -103,9 +104,21 @@ export function EventCard({
           onPress={() => {
             void handleJoin();
           }}
-          style={[styles.joinButton, isJoined ? styles.joinedButton : null]}
+          style={[
+            buttonStyles.primaryButton,
+            styles.joinButton,
+            isJoined ? buttonStyles.secondaryButton : null,
+            isJoined ? styles.joinedButton : null,
+          ]}
         >
-          <Text style={[styles.joinButtonText, isJoined ? styles.joinedButtonText : null]}>
+          <Text
+            style={[
+              buttonStyles.primaryButtonText,
+              styles.joinButtonText,
+              isJoined ? buttonStyles.secondaryButtonText : null,
+              isJoined ? styles.joinedButtonText : null,
+            ]}
+          >
             {isJoined ? 'Joined ✓' : isJoining ? 'Joining...' : 'Join'}
           </Text>
         </Pressable>
@@ -154,18 +167,14 @@ const styles = StyleSheet.create({
   },
   joinButton: {
     alignSelf: 'flex-start',
-    paddingVertical: 6,
-    paddingHorizontal: 14,
-    borderRadius: 999,
-    backgroundColor: '#2563eb',
+    borderRadius: 12,
   },
   joinedButton: {
     backgroundColor: '#e2e8f0',
   },
   joinButtonText: {
-    color: 'white',
-    fontSize: 13,
-    fontWeight: '500',
+    fontSize: 15,
+    fontWeight: '600',
   },
   joinedButtonText: {
     color: '#475569',

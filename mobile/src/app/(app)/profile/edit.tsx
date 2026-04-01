@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { updateProfile } from '../../../features/profile/api/profile.api';
 import { authStore, useAuthState } from '../../../features/auth/store/auth.store';
+import { buttonStyles } from '../../../utils/buttonStyles';
 
 type EditProfileFormValues = {
   name: string;
@@ -86,17 +87,17 @@ export default function EditProfileScreen() {
         )}
       />
 
-      <Pressable onPress={onSave} style={styles.button}>
-        <Text>Save</Text>
+      <Pressable onPress={onSave} style={buttonStyles.primaryButton}>
+        <Text style={buttonStyles.primaryButtonText}>Save Profile</Text>
       </Pressable>
 
       <Pressable
         onPress={() => {
           router.back();
         }}
-        style={styles.button}
+        style={buttonStyles.secondaryButton}
       >
-        <Text>Cancel</Text>
+        <Text style={buttonStyles.secondaryButtonText}>Cancel</Text>
       </Pressable>
     </View>
   );
@@ -121,12 +122,5 @@ const styles = StyleSheet.create({
   },
   multilineInput: {
     minHeight: 120,
-  },
-  button: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    padding: 12,
-    alignItems: 'center',
   },
 });

@@ -4,6 +4,7 @@ import { Link, router } from 'expo-router';
 
 import { register } from '../../features/auth/api/auth.api';
 import { authStore } from '../../features/auth/store/auth.store';
+import { buttonStyles } from '../../utils/buttonStyles';
 
 type RegisterFormValues = {
   name: string;
@@ -79,8 +80,8 @@ export default function RegisterScreen() {
         )}
       />
 
-      <Pressable onPress={onSubmit} style={styles.button}>
-        <Text>Register</Text>
+      <Pressable onPress={onSubmit} style={buttonStyles.primaryButton}>
+        <Text style={buttonStyles.primaryButtonText}>Register</Text>
       </Pressable>
 
       <Link href="/(auth)/login" style={styles.link}>
@@ -106,13 +107,6 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     padding: 12,
     borderRadius: 8,
-  },
-  button: {
-    padding: 12,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    alignItems: 'center',
   },
   link: {
     fontSize: 16,

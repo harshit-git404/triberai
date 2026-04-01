@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Link, router } from 'expo-router';
 
 import { authStore } from '../../features/auth/store/auth.store';
+import { buttonStyles } from '../../utils/buttonStyles';
 
 type LoginFormValues = {
   email: string;
@@ -61,8 +62,8 @@ export default function LoginScreen() {
         )}
       />
 
-      <Pressable onPress={onSubmit} style={styles.button}>
-        <Text>Login</Text>
+      <Pressable onPress={onSubmit} style={buttonStyles.primaryButton}>
+        <Text style={buttonStyles.primaryButtonText}>Login</Text>
       </Pressable>
 
       <Link href="/(auth)/register" style={styles.link}>
@@ -88,13 +89,6 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     padding: 12,
     borderRadius: 8,
-  },
-  button: {
-    padding: 12,
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    alignItems: 'center',
   },
   link: {
     fontSize: 16,

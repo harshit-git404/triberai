@@ -103,6 +103,7 @@ export default function ProfileScreen() {
                     onPress={item.onPress}
                     style={[
                       styles.menuRow,
+                      item.color ? styles.logoutRow : null,
                       isLast ? styles.lastMenuRow : null,
                     ]}
                   >
@@ -237,6 +238,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     borderBottomWidth: 1,
     borderColor: '#f1f5f9',
+  },
+  logoutRow: {
+    backgroundColor: '#fef2f2',
   },
   lastMenuRow: {
     borderBottomWidth: 0,

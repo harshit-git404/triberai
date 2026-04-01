@@ -9,6 +9,7 @@ import {
   createEvent,
   type CreateEventInput,
 } from '../../../features/events/api/events.api';
+import { buttonStyles } from '../../../utils/buttonStyles';
 
 export default function CreateEventScreen() {
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -196,8 +197,11 @@ export default function CreateEventScreen() {
           )}
         />
 
-        <Pressable onPress={handleSubmit(onSubmit)} style={styles.primaryButton}>
-          <Text style={styles.primaryButtonText}>+ Create Event</Text>
+        <Pressable
+          onPress={handleSubmit(onSubmit)}
+          style={[buttonStyles.primaryButton, styles.primaryButton]}
+        >
+          <Text style={buttonStyles.primaryButtonText}>+ Create Event</Text>
         </Pressable>
       </View>
     </SafeAreaView>
@@ -269,14 +273,5 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     marginTop: 12,
-    backgroundColor: '#1d4ed8',
-    paddingVertical: 14,
-    borderRadius: 12,
-    alignItems: 'center',
-  },
-  primaryButtonText: {
-    color: 'white',
-    fontWeight: '600',
-    fontSize: 16,
   },
 });
