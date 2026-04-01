@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { joinEvent } from '../api/join.api';
 
 type EventCardProps = {
   event: {
@@ -12,6 +15,8 @@ type EventCardProps = {
       name?: string;
     };
   };
+  isJoined?: boolean;
+  onJoinSuccess?: (id: string) => void;
 };
 
 function formatEventDateTime(startTime: string) {
@@ -42,7 +47,25 @@ function getShortDescription(description?: string | null) {
   return `${description.slice(0, 100)}...`;
 }
 
-export function EventCard({ event }: EventCardProps) {
+export function EventCard({
+  event,
+  isJoined = false,
+  onJoinSuccess,
+}: EventCardProps) {
+  const [isJoining, setIsJoining] = useState(false);
+
+  async function handleJoin() {
+    try {
+      setIsJoining(true);
+      await joinEvent(event.id);
+      onJoinSuccess?.(event.id);
+    } catch (error) {
+      console.log('Join event error', error);
+    } finally {
+      setIsJoining(false);
+    }
+  }
+
   return (
     <View style={styles.card}>
       {event.imageUrl ? (
@@ -63,8 +86,19 @@ export function EventCard({ event }: EventCardProps) {
 
         <Text style={styles.description}>{getShortDescription(event.description)}</Text>
 
-        <Pressable style={styles.joinButton}>
-          <Text style={styles.joinButtonText}>Join</Text>
+        <Pressable
+          disabled={isJoining || isJoined}
+          onPress={() => {
+            void handleJoin();
+          }}
+          style={[
+            styles.joinButton,
+            isJoined ? styles.joinedButton : null,
+          ]}
+        >
+          <Text style={styles.joinButtonText}>
+            {isJoined ? 'Joined ✓' : isJoining ? 'Joining...' : 'Join'}
+          </Text>
         </Pressable>
       </View>
     </View>
@@ -107,6 +141,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderWidth: 1,
     borderRadius: 6,
+  },
+  joinedButton: {
+    backgroundColor: '#ddd',
   },
   joinButtonText: {
     fontSize: 14,

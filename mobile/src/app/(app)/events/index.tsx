@@ -16,40 +16,40 @@ export default function EventsScreen() {
   const [activeTab, setActiveTab] = useState<EventsTab>('Suggested');
   const [events, setEvents] = useState<EventResponse[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [joinedEventIds, setJoinedEventIds] = useState<Set<string>>(new Set());
+
+  const markJoined = useCallback((id: string) => {
+    setJoinedEventIds((previous) => {
+      const next = new Set(previous);
+      next.add(id);
+      return next;
+    });
+  }, []);
+
+  const fetchEvents = useCallback(async () => {
+    setIsLoading(true);
+
+    try {
+      const response = await getEvents();
+      setEvents(response);
+    } catch (error) {
+      console.log('Get events error', error);
+      setEvents([]);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
   useFocusEffect(
     useCallback(() => {
-      let isActive = true;
-
-      async function fetchEvents() {
-        setIsLoading(true);
-
-        try {
-          const response = await getEvents();
-
-          if (isActive) {
-            setEvents(response);
-          }
-        } catch (error) {
-          console.log('Get events error', error);
-
-          if (isActive) {
-            setEvents([]);
-          }
-        } finally {
-          if (isActive) {
-            setIsLoading(false);
-          }
-        }
-      }
-
       void fetchEvents();
-
-      return () => {
-        isActive = false;
-      };
-    }, []),
+    }, [fetchEvents]),
   );
+
+  const handleJoinSuccess = useCallback((id: string) => {
+    markJoined(id);
+    void fetchEvents();
+  }, [fetchEvents, markJoined]);
 
   return (
     <View style={styles.container}>
@@ -100,7 +100,12 @@ export default function EventsScreen() {
       ) : (
         <ScrollView contentContainerStyle={styles.listContent}>
           {events.map((event) => (
-            <EventCard key={event.id} event={event} />
+            <EventCard
+              key={event.id}
+              event={event}
+              isJoined={joinedEventIds.has(event.id)}
+              onJoinSuccess={handleJoinSuccess}
+            />
           ))}
         </ScrollView>
       )}
