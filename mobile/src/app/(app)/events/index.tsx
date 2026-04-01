@@ -6,26 +6,11 @@ import {
   getEvents,
   type EventResponse,
 } from '../../../features/events/api/events.api';
+import { EventCard } from '../../../features/events/components/EventCard';
 
 type EventsTab = 'Suggested' | 'Upcoming' | 'Past';
 
 const tabs: EventsTab[] = ['Suggested', 'Upcoming', 'Past'];
-
-function formatEventDate(startTime: string) {
-  return new Date(startTime).toLocaleString();
-}
-
-function getShortDescription(description?: string | null) {
-  if (!description) {
-    return 'No description';
-  }
-
-  if (description.length <= 80) {
-    return description;
-  }
-
-  return `${description.slice(0, 80)}...`;
-}
 
 export default function EventsScreen() {
   const [activeTab, setActiveTab] = useState<EventsTab>('Suggested');
@@ -104,30 +89,21 @@ export default function EventsScreen() {
 
       <Text style={styles.sectionTitle}>{activeTab} events</Text>
 
-      <ScrollView contentContainerStyle={styles.listContent}>
-        {isLoading ? (
-          <View style={styles.contentCard}>
-            <Text style={styles.contentText}>Loading events...</Text>
-          </View>
-        ) : events.length === 0 ? (
-          <View style={styles.contentCard}>
-            <Text style={styles.contentText}>No events yet</Text>
-          </View>
-        ) : (
-          events.map((event) => (
-            <View key={event.id} style={styles.eventCard}>
-              <Text style={styles.eventTitle}>{event.title}</Text>
-              <Text style={styles.eventMeta}>{event.locationName}</Text>
-              <Text style={styles.eventMeta}>
-                {formatEventDate(event.startTime)}
-              </Text>
-              <Text style={styles.eventDescription}>
-                {getShortDescription(event.description)}
-              </Text>
-            </View>
-          ))
-        )}
-      </ScrollView>
+      {isLoading ? (
+        <View style={styles.contentCard}>
+          <Text style={styles.contentText}>Loading events...</Text>
+        </View>
+      ) : events.length === 0 ? (
+        <View style={styles.emptyState}>
+          <Text style={styles.contentText}>No events yet</Text>
+        </View>
+      ) : (
+        <ScrollView contentContainerStyle={styles.listContent}>
+          {events.map((event) => (
+            <EventCard key={event.id} event={event} />
+          ))}
+        </ScrollView>
+      )}
     </View>
   );
 }
@@ -163,7 +139,6 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   listContent: {
-    gap: 12,
     paddingBottom: 24,
   },
   tabButton: {
@@ -190,24 +165,12 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 16,
   },
+  emptyState: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   contentText: {
     fontSize: 16,
-  },
-  eventCard: {
-    borderWidth: 1,
-    borderColor: '#ccc',
-    borderRadius: 8,
-    padding: 16,
-    gap: 6,
-  },
-  eventTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-  },
-  eventMeta: {
-    fontSize: 14,
-  },
-  eventDescription: {
-    fontSize: 15,
   },
 });

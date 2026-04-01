@@ -12,11 +12,15 @@ export type EventResponse = {
   id: string;
   title: string;
   description?: string | null;
-  locationName: string;
+  locationName?: string;
   formattedAddress?: string | null;
   startTime: string;
   durationMinutes?: number | null;
   category?: string;
+  imageUrl?: string | null;
+  host?: {
+    name?: string;
+  };
   createdAt?: string;
 };
 
