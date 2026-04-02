@@ -12,6 +12,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   checkOutVisit,
+  getNearbyPeople,
+  type NearbyPerson,
   getRecentVisits,
   type RecentVisit,
 } from '../../../features/visits/api/visits.api';
@@ -21,6 +23,9 @@ export default function VisitsScreen() {
   const [visits, setVisits] = useState<RecentVisit[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [checkingOutVisitId, setCheckingOutVisitId] = useState<string | null>(null);
+  const [expandedVisitId, setExpandedVisitId] = useState<string | null>(null);
+  const [peopleByVisitId, setPeopleByVisitId] = useState<Record<string, NearbyPerson[]>>({});
+  const [loadingPeopleVisitId, setLoadingPeopleVisitId] = useState<string | null>(null);
 
   useEffect(() => {
     let isActive = true;
@@ -74,6 +79,38 @@ export default function VisitsScreen() {
     }
   }
 
+  async function handleSeePeople(visit: RecentVisit) {
+    const targetId = visit.placeId || visit.id;
+
+    if (expandedVisitId === visit.id) {
+      setExpandedVisitId(null);
+      return;
+    }
+
+    setExpandedVisitId(visit.id);
+
+    if (peopleByVisitId[visit.id]) {
+      return;
+    }
+
+    try {
+      setLoadingPeopleVisitId(visit.id);
+      const response = await getNearbyPeople(targetId);
+      setPeopleByVisitId((previous) => ({
+        ...previous,
+        [visit.id]: response,
+      }));
+    } catch (error) {
+      console.log('Get nearby people error', error);
+      setPeopleByVisitId((previous) => ({
+        ...previous,
+        [visit.id]: [],
+      }));
+    } finally {
+      setLoadingPeopleVisitId(null);
+    }
+  }
+
   function formatVisitDate(dateString: string) {
     const date = new Date(dateString);
 
@@ -113,6 +150,9 @@ export default function VisitsScreen() {
 
             {visits.map((visit) => {
               const isActive = !visit.checkOutTime;
+              const isExpanded = expandedVisitId === visit.id;
+              const nearbyPeople = peopleByVisitId[visit.id] ?? [];
+              const isLoadingPeople = loadingPeopleVisitId === visit.id;
 
               return (
                 <View key={visit.id} style={styles.card}>
@@ -147,6 +187,42 @@ export default function VisitsScreen() {
                         {checkingOutVisitId === visit.id ? 'Checking out...' : 'Check Out'}
                       </Text>
                     </Pressable>
+                  ) : null}
+
+                  <Pressable
+                    onPress={() => {
+                      void handleSeePeople(visit);
+                    }}
+                    style={[buttonStyles.secondaryButton, styles.peopleButton]}
+                  >
+                    <Text style={buttonStyles.secondaryButtonText}>See people here</Text>
+                  </Pressable>
+
+                  {isExpanded ? (
+                    <View style={styles.peopleSection}>
+                      {isLoadingPeople ? (
+                        <ActivityIndicator size="small" color="#2563eb" />
+                      ) : nearbyPeople.length === 0 ? (
+                        <Text style={styles.noPeopleText}>No one nearby yet</Text>
+                      ) : (
+                        nearbyPeople.map((person) => (
+                          <View key={person.id} style={styles.personRow}>
+                            <Text style={styles.personName}>
+                              {person.name}
+                              {typeof person.distanceMeters === 'number'
+                                ? ` • ${person.distanceMeters}m`
+                                : ''}
+                            </Text>
+                            {person.bio ? (
+                              <Text style={styles.personMeta}>{person.bio}</Text>
+                            ) : null}
+                            {person.profession ? (
+                              <Text style={styles.personMeta}>{person.profession}</Text>
+                            ) : null}
+                          </View>
+                        ))
+                      )}
+                    </View>
                   ) : null}
                 </View>
               );
@@ -244,6 +320,33 @@ const styles = StyleSheet.create({
   checkoutButton: {
     alignSelf: 'flex-start',
     marginTop: 6,
+  },
+  peopleButton: {
+    alignSelf: 'flex-start',
+    marginTop: 6,
+  },
+  peopleSection: {
+    marginTop: 10,
+    paddingTop: 10,
+    borderTopWidth: 1,
+    borderTopColor: '#e2e8f0',
+    gap: 10,
+  },
+  personRow: {
+    gap: 4,
+  },
+  personName: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#111',
+  },
+  personMeta: {
+    fontSize: 13,
+    color: '#64748b',
+  },
+  noPeopleText: {
+    fontSize: 14,
+    color: '#64748b',
   },
   emptyState: {
     flex: 1,
