@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -10,13 +11,16 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
+  checkOutVisit,
   getRecentVisits,
   type RecentVisit,
 } from '../../../features/visits/api/visits.api';
+import { buttonStyles } from '../../../utils/buttonStyles';
 
 export default function VisitsScreen() {
   const [visits, setVisits] = useState<RecentVisit[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [checkingOutVisitId, setCheckingOutVisitId] = useState<string | null>(null);
 
   useEffect(() => {
     let isActive = true;
@@ -45,6 +49,30 @@ export default function VisitsScreen() {
       isActive = false;
     };
   }, []);
+
+  async function loadVisits() {
+    try {
+      const response = await getRecentVisits();
+      setVisits(response);
+    } catch (error) {
+      console.log('Get recent visits error', error);
+      setVisits([]);
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  async function handleCheckOut(visitId: string) {
+    try {
+      setCheckingOutVisitId(visitId);
+      await checkOutVisit(visitId);
+      await loadVisits();
+    } catch (error) {
+      console.log('Check out visit error', error);
+    } finally {
+      setCheckingOutVisitId(null);
+    }
+  }
 
   function formatVisitDate(dateString: string) {
     const date = new Date(dateString);
@@ -106,6 +134,20 @@ export default function VisitsScreen() {
                       {isActive ? 'Active' : 'Checked out'}
                     </Text>
                   </View>
+
+                  {isActive ? (
+                    <Pressable
+                      disabled={checkingOutVisitId === visit.id}
+                      onPress={() => {
+                        void handleCheckOut(visit.id);
+                      }}
+                      style={[buttonStyles.secondaryButton, styles.checkoutButton]}
+                    >
+                      <Text style={buttonStyles.secondaryButtonText}>
+                        {checkingOutVisitId === visit.id ? 'Checking out...' : 'Check Out'}
+                      </Text>
+                    </Pressable>
+                  ) : null}
                 </View>
               );
             })}
@@ -198,6 +240,10 @@ const styles = StyleSheet.create({
   },
   checkedOutText: {
     color: '#475569',
+  },
+  checkoutButton: {
+    alignSelf: 'flex-start',
+    marginTop: 6,
   },
   emptyState: {
     flex: 1,
