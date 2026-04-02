@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -117,6 +117,18 @@ export default function EventDetailScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.contentContainer}>
+        <View style={styles.header}>
+          <Pressable
+            onPress={() => {
+              router.back();
+            }}
+            style={styles.backButton}
+          >
+            <Ionicons name="arrow-back-outline" size={22} color="#111" />
+          </Pressable>
+          <Text style={styles.headerTitle}>Events</Text>
+        </View>
+
         {event.imageUrl ? (
           <Image source={{ uri: event.imageUrl }} style={styles.image} />
         ) : (
@@ -129,9 +141,7 @@ export default function EventDetailScreen() {
         <Text style={styles.datetime}>{formatEventDateTime(event.startTime)}</Text>
 
         {event.attendees ? (
-          <Text style={styles.attendeesText}>
-            {event.attendees.length} attending
-          </Text>
+          <Text style={styles.attendeesText}>{event.attendees.length} attending</Text>
         ) : null}
 
         <View style={styles.section}>
@@ -143,9 +153,7 @@ export default function EventDetailScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionLabel}>About event</Text>
-          <Text style={styles.descriptionText}>
-            {event.description || 'No description'}
-          </Text>
+          <Text style={styles.descriptionText}>{event.description || 'No description'}</Text>
         </View>
 
         <Pressable
@@ -153,17 +161,9 @@ export default function EventDetailScreen() {
           onPress={() => {
             void handleJoin();
           }}
-          style={[
-            styles.joinButton,
-            isJoined ? styles.joinedButton : null,
-          ]}
+          style={[styles.joinButton, isJoined ? styles.joinedButton : null]}
         >
-          <Text
-            style={[
-              styles.joinButtonText,
-              isJoined ? styles.joinedButtonText : null,
-            ]}
-          >
+          <Text style={[styles.joinButtonText, isJoined ? styles.joinedButtonText : null]}>
             {isJoined ? 'Joined ✓' : isJoining ? 'Joining...' : 'Join'}
           </Text>
         </Pressable>
@@ -184,8 +184,26 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
   },
   contentContainer: {
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 16,
     gap: 14,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingBottom: 10,
+    backgroundColor: 'white',
+  },
+  backButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    color: '#111',
+    marginLeft: 8,
   },
   image: {
     height: 180,

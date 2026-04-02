@@ -199,17 +199,21 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 0,
+    paddingTop: 8,
+    paddingBottom: 10,
+    backgroundColor: 'white',
   },
   title: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '600',
+    color: '#111',
   },
   emptyState: {
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 10,
     paddingHorizontal: 16,
   },
   emptyTitle: {
@@ -248,7 +252,7 @@ const styles = StyleSheet.create({
   messagesWrapper: {
     flex: 1,
     paddingHorizontal: 16,
-    paddingTop: 20,
+    paddingTop: 10,
   },
   messagesList: {
     paddingBottom: 120,

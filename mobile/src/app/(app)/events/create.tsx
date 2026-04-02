@@ -1,4 +1,5 @@
 import DateTimePicker from '@react-native-community/datetimepicker';
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -66,11 +67,11 @@ export default function CreateEventScreen() {
             onPress={() => {
               router.back();
             }}
+            style={styles.backButton}
           >
-            <Text style={styles.backArrow}>←</Text>
+            <Ionicons name="arrow-back-outline" size={22} color="#111" />
           </Pressable>
-
-          <Text style={styles.title}>Create Event</Text>
+          <Text style={styles.headerTitle}>Create Event</Text>
         </View>
 
         <Controller
@@ -222,18 +223,22 @@ const styles = StyleSheet.create({
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
     paddingHorizontal: 16,
-    paddingTop: 12,
-    marginBottom: 20,
+    paddingTop: 8,
+    paddingBottom: 10,
+    backgroundColor: 'white',
+    marginBottom: 10,
     marginHorizontal: -16,
   },
-  backArrow: {
-    fontSize: 22,
+  backButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  title: {
+  headerTitle: {
     fontSize: 20,
     fontWeight: '600',
+    color: '#111',
+    marginLeft: 8,
   },
   fieldGroup: {
     gap: 6,

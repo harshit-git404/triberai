@@ -146,8 +146,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 0,
+    paddingTop: 8,
+    paddingBottom: 10,
+    backgroundColor: 'white',
   },
   headerLeft: {
     flexDirection: 'row',
@@ -155,8 +156,9 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   title: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '600',
+    color: '#111',
   },
   createButton: {
     backgroundColor: '#1d4ed8',
@@ -178,7 +180,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     paddingHorizontal: 16,
-    marginTop: 20,
+    marginTop: 10,
     marginBottom: 20,
   },
   listContent: {

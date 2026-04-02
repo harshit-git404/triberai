@@ -78,13 +78,17 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
   },
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 0,
+    paddingTop: 8,
+    paddingBottom: 10,
+    backgroundColor: 'white',
   },
   title: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '600',
+    color: '#111',
   },
   emptyState: {
     flex: 1,
@@ -113,7 +117,7 @@ const styles = StyleSheet.create({
     borderColor: '#f1f5f9',
   },
   listSection: {
-    marginTop: 20,
+    marginTop: 10,
   },
   avatar: {
     width: 42,

@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,7 +12,17 @@ export default function ProfileConnectionsScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        <Text style={styles.title}>Connections</Text>
+        <View style={styles.header}>
+          <Pressable
+            onPress={() => {
+              router.back();
+            }}
+            style={styles.backButton}
+          >
+            <Ionicons name="arrow-back-outline" size={22} color="#111" />
+          </Pressable>
+          <Text style={styles.title}>Connections</Text>
+        </View>
 
         <View style={styles.tabsRow}>
           <Pressable
@@ -70,17 +81,31 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: 'white',
-    paddingHorizontal: 20,
-    paddingTop: 20,
+    paddingHorizontal: 16,
+    paddingTop: 0,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingTop: 8,
+    paddingBottom: 10,
+    backgroundColor: 'white',
+    marginBottom: 10,
+  },
+  backButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   title: {
     fontSize: 20,
     fontWeight: '600',
+    color: '#111',
+    marginLeft: 8,
   },
   tabsRow: {
     flexDirection: 'row',
     gap: 10,
-    marginTop: 16,
+    marginTop: 0,
   },
   tabButton: {
     borderRadius: 10,
